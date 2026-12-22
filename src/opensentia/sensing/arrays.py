@@ -64,6 +64,7 @@ class ReceptorArray:
         self.timing()
 
     def timing(self):
+        """Return exposure lengths in ticks and noise standard deviations, one value per receptor."""
         n = len(self.directions)
         try:
             span = np.broadcast_to(self.exposure_ticks, (n,))
@@ -83,6 +84,11 @@ class ReceptorArray:
 
     @classmethod
     def dome(cls, count, coverage_deg=180, *, radius_m=0.0, **kw):
+        """Build a golden-angle distribution about local +Y over a cone of full width coverage_deg.
+
+        360 covers the sphere. Each origin is radius_m metres along its axis (zero at
+        the sensor center). Other keywords configure ReceptorArray response and sampling.
+        """
         number(count, "count", 1, 10**6, integer=True)
         number(coverage_deg, "coverage_deg", 0.01, 360)
         number(radius_m, "radius_m", 0, 100)
@@ -95,6 +101,11 @@ class ReceptorArray:
 
     @classmethod
     def grid(cls, columns, rows, span_deg=(120, 80), **kw):
+        """Place cell centers on a horizontal and vertical angular grid around local +Y.
+
+        span_deg gives the two full angles in degrees. The result is row-major, left to
+        right and top to bottom. Additional keywords are ReceptorArray parameters.
+        """
         number(columns, "columns", 1, 10000, integer=True)
         number(rows, "rows", 1, 10000, integer=True)
         a, b = [
@@ -108,6 +119,10 @@ class ReceptorArray:
         return cls(axes.reshape(-1, 3), **kw)
 
     def layout(self):
+        """Return local unit axes, origins (m), RGB gain, half angles (rad) and normalized weights.
+
+        The leading axis indexes receptors. Environment sampling requires a common origin.
+        """
         n = len(self.directions)
         axes = unit(np.asarray(self.directions, float))
         try:
@@ -145,6 +160,7 @@ class ReceptorArray:
         return axes, o, gain * sensitivity, theta, weights / weights.sum(axis=1, keepdims=True)
 
     def calibration(self):
+        """Describe the sampling method, response units, ray counts, longest exposure and layout hash."""
         axes, origins, sensitivity, theta, weights = self.layout()
         return dict(
             method=self.method,
@@ -161,6 +177,11 @@ class ReceptorArray:
         )
 
     def rays(self):
+        """Return float32 [receptor, sample, 3, 4] rows in sensor coordinates.
+
+        The three vectors store origin in metres, unit direction and RGB response.
+        The fourth component of the origin stores the normalized ray weight.
+        """
         d, o, g, theta, weights = self.layout()
         u = unit(np.cross(d, np.where((abs(d[:, 2]) < 0.95)[:, None], [0, 0, 1], [1, 0, 0])))
         v = np.cross(d, u)

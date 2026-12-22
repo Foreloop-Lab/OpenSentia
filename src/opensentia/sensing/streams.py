@@ -40,6 +40,7 @@ class _Samples:
 
     @property
     def nbytes(self):
+        """Combined byte count of the values and four timing columns."""
         return self.timing.nbytes + self.values.nbytes
 
     def part(self, rows):

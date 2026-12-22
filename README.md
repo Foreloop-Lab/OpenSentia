@@ -89,26 +89,20 @@ Over 30 frames the ball’s horizontal offset from the image center goes from `+
 - **What changed?** Fork a running simulation with its sensor history and pending samples, then vary one action.
 - **Can someone check it?** Save an `.osr` recording. Verify its integrity and compare exposure, arrival and read times.
 
+## For AI assistants and developers
+
+The [Markdown reference](src/opensentia/docs/INDEX.md) and standalone examples ship with the package. The following command prints the local directory containing `INDEX.md`.
+
+```bash
+opensentia docs --path
+```
+
 <!-- package:end -->
 ## Examples
 
 - [Occlusion](examples/bench.py) · Does moving sideways reveal a hidden object to both eyes?
 - [Active vision](examples/active_vision.py) · How do the images change when the eyes turn but the head stays still?
 - [Multimodal contact](examples/contact.py) · Which arrives first when a bridge lands? Compare touch, sound and vision with the `physics` extra.
-
-## For AI coding agents
-
-A coding assistant can inspect the scene schema, create a recipe and verify a recording using structured output. Run these commands in a fresh directory.
-
-```bash
-opensentia schema scene --json
-opensentia init flight --json
-opensentia validate flight.yaml --device cpu --json
-opensentia run flight.yaml --device cpu --duration 100ms --out experiment --json
-opensentia verify experiment --json
-```
-
-See the [operator guide](src/opensentia/AGENT.md) for validation, error handling and safe retries.
 
 ## Documentation
 

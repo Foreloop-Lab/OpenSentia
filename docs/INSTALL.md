@@ -24,7 +24,7 @@ Install or upgrade the [published package](https://pypi.org/project/opensentia/)
 python -m pip install --upgrade opensentia
 ```
 
-For an exact experiment, pin the version with `python -m pip install opensentia==0.0.1a1`.
+For an exact experiment, pin the version with `python -m pip install opensentia==0.0.1a2`.
 
 ## From source
 
@@ -43,13 +43,13 @@ If you received a wheel and [verified the checksum](CANDIDATE.md), go to its dir
 Windows x64
 
 ```powershell
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a1-cp311-abi3-win_amd64.whl
+python -m pip install --only-binary=:all: ./opensentia-0.0.1a2-cp311-abi3-win_amd64.whl
 ```
 
 Linux x86_64 (glibc 2.28+)
 
 ```bash
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a1-cp311-abi3-manylinux_2_28_x86_64.whl
+python -m pip install --only-binary=:all: ./opensentia-0.0.1a2-cp311-abi3-manylinux_2_28_x86_64.whl
 ```
 
 ## Verify the installation

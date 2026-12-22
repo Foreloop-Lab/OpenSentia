@@ -210,6 +210,11 @@ def main():
             "opensentia/demos/flight.yaml",
             "opensentia/demos/same_now.py",
             "opensentia/AGENT.md",
+            "opensentia/docs/INDEX.md",
+            "opensentia/docs/cli.md",
+            "opensentia/docs/config.md",
+            "opensentia/examples/stereo.py",
+            "opensentia/examples/fork.py",
         }
         <= files.keys(),
         "Missing packaged tutorial or types",

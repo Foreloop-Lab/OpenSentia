@@ -1,12 +1,18 @@
-# Local experiment operator
+# OpenSentia package guide
 
-Use the installed opensentia CLI. Pass --json for one structured result on stdout. Keep help text for human readers. On failure read stderr and the exit status. Keep the CLI schema with each result.
+[Local reference index](docs/INDEX.md) · [Command line](docs/cli.md) · [Scene fields](docs/config.md) · [Examples](docs/INDEX.md#examples)
 
-1. Query `opensentia doctor --json` and `opensentia schema scene --json`. Package presence alone does not verify a device path.
-2. Start in a new directory. Run `opensentia init flight --out flight.yaml --json`. Treat units literally. Keep the exact scene schema.
-3. Run `opensentia validate flight.yaml --device cpu --json`. Inspect plans, resolved resources and clocks. Validation can open device contexts. It never samples. Supply trusted extensions only after explicit approval.
-4. For an error inspect field, code, witness, remedy and retriable. Correct the input first. Never overwrite results. If a run failed after output creation, preserve it and use a new path.
-5. Run `opensentia run flight.yaml --device cpu --frames 35 --out capture --json`. Compare plan_digest with the chosen observer's validated digest. The run includes tick zero and 35 world frame intervals.
-6. Check `opensentia verify capture --json` against the run counts. Use `opensentia replay capture --end-tick 8800 --out pair.png --json` for actual received pixels. The four 48 kHz columns are exposure start, exposure end, processing completion and arrival. Application read time is separate.
+OpenSentia simulates physical worlds and delivers observations to external research code. This directory contains the implementation, technical reference and examples for the same installed version. `opensentia docs` prints the index filename. `opensentia docs --path` prints its directory.
 
-An authorized host can inspect the recipe, plans and host files. Only grant the experimental agent its own Port and explicitly delivered channels. Keep snapshots, other rigs, pending results and privileged views out of agent inputs. Integrity checks cannot establish physical accuracy or learning.
+## Interfaces
+
+- [Worlds](docs/worlds.md), [physics](docs/physics.md), [assets](docs/assets.md) and [rendering](docs/rendering.md) describe scenes, bodies, collision, materials and optics.
+- [Observers](docs/observers.md), [sensors](docs/sensors.md) and [timing](docs/timing.md) describe mounting, motion, modalities and the 48 kHz clock.
+- [Execution](docs/execution.md), [data](docs/data.md) and [recording](docs/recording.md) cover devices, parallel worlds, delivery, persistence and branching.
+- [Inspection](docs/inspection.md) covers host diagnostics and comparisons. [Extensions](docs/extensions.md) and the [interface reference](docs/interfaces.md) cover perception plugins and connectors.
+
+## Boundaries
+
+The host owns scene definitions, execution plans, diagnostic views and snapshots. A `Port` exposes its observer's public calibration, permitted commands and authorized arrivals. A read receipt identifies application access. Model inputs, training, analysis and research decisions belong to the calling project.
+
+`doctor` reports the current environment. `schema scene` describes supported recipe fields. `validate` resolves a particular configuration and can open devices without sampling. The technical reference itself consists of local Markdown files.

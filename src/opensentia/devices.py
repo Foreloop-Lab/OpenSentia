@@ -278,9 +278,11 @@ class DeviceArray:
 
     @property
     def buffer(self):
+        """Native buffer handle for writable allocations. Delivered read-only views reject access."""
         return self._raw
 
     def write(self, values):
+        """Upload host values of matching shape and dtype in place. Delivered views reject writes."""
         a = np.ascontiguousarray(values)
         require(
             a.shape == self.shape and a.dtype == self.dtype,
@@ -290,6 +292,7 @@ class DeviceArray:
         self._raw.upload(a.tobytes())
 
     def numpy(self) -> np.ndarray:
+        """Read back all bytes to a host NumPy array with the same shape and dtype."""
         return np.frombuffer(self._raw.read(), dtype=self.dtype).reshape(self.shape)
 
     def read_row(self, index):
@@ -305,9 +308,16 @@ class DeviceArray:
         return np.frombuffer(data, dtype=self.dtype).reshape(self.shape[1:])
 
     def tobytes(self):
+        """Read the entire contiguous allocation back to host bytes."""
         return self._raw.read()
 
     def warp_view(self):
+        """Return a flat Warp view of a writable CUDA-shared allocation, retaining its owner.
+
+        Requires the batch dependencies and shared Vulkan/CUDA memory. Read-only
+        deliveries reject this writable view. A consumer must finish device work
+        before dropping the view.
+        """
         require(
             self.shared, "output", "Select dlpack for a CUDA-shared allocation.", "CUDA_INTEROP"
         )
@@ -324,10 +334,12 @@ class DeviceArray:
         return a
 
     def __dlpack_device__(self):
+        """Return the CUDA device kind and ordinal for a shared array. Other buffers raise CUDA_INTEROP."""
         require(self.shared, "output", "Select dlpack for CUDA tensor interchange.", "CUDA_INTEROP")
         return 2, cuda()[1].ordinal
 
     def __dlpack__(self, stream=None, *, copy=None, dl_device=None, max_version=None):
+        """Lease the full shared allocation to a same-device consumer without host transfer or copying."""
         return self._export(self.shape, 0, copy, dl_device)
 
     def export_row(self, index, *, views=None, copy=None, dl_device=None):

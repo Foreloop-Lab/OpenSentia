@@ -2,7 +2,7 @@
 
 ## Project scope
 
-OpenSentia simulates physical worlds and delivers observations to research code. Keep models, training, rewards, study design, scoring and presentation outside the framework. For operating an installed environment, see [the operator instructions](src/opensentia/AGENT.md).
+OpenSentia simulates physical worlds and delivers observations to research code. Keep models, training, rewards, study design, scoring and presentation outside the framework. The [package guide](src/opensentia/AGENT.md) links to the installed Markdown reference. This file covers changes to the repository. Research choices and interaction with the user belong to the calling project.
 
 ## Repository layout
 
@@ -55,7 +55,7 @@ On suitable hardware with the required extras, use `python tools/check.py --inst
 
 ## Documentation
 
-Keep the root README files linked with identical code blocks. Other repository documents are English only. Maintain reader guides in the separate website workspace and sync English snapshots to `docs/`. Run `python tools/reference.py --write` to refresh API signatures, recipe fields and the package description after relevant changes. Verify with `python tools/reference.py` and `python tools/check_docs.py`.
+Keep the root README files linked with identical code blocks. Other repository documents are English only. Maintain reader guides in the separate website workspace and sync English snapshots to `docs/`. The offline technical reference lives in `src/opensentia/docs/`. Each top-level export belongs to one topic. Keep its links and standalone examples inside the package. Describe inputs, outputs, units, side effects and relevant limits in English docstrings and CLI help. Run `python tools/reference.py --write` to refresh the index, API and command references, recipe fields and package description. Verify with `python tools/reference.py` and `python tools/check_docs.py`.
 
 ## Security and release boundaries
 

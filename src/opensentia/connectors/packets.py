@@ -66,51 +66,63 @@ class Packet:
 
     @property
     def observer(self):
+        """Observer name bound to this row."""
         return self.key.observer
 
     @property
     def stream(self):
+        """Exported signal name."""
         return self.key.stream
 
     @property
     def branch_id(self):
+        """Delivery branch identifier."""
         return self.key.branch_id
 
     @property
     def world(self):
+        """World row in the source run."""
         return self.key.world
 
     @property
     def generation(self):
+        """World generation for this delivery."""
         return self.key.generation
 
     @property
     def views(self):
+        """Selected camera view names in transmitted order."""
         return self.key.views
 
     @property
     def source(self):
+        """Image provenance such as delivered, rerender or host_view."""
         return self.key.source
 
     @property
     def shape(self):
+        """Selected sample shape with the view axis first for camera images."""
         if self._camera:
             return (len(self.views), *self._values.shape[-3:])
         return tuple(self._values.shape[1:])
 
     @property
     def dtype(self):
+        """Component data type on the source device."""
         return self._values.dtype
 
     @property
     def retained_bytes(self):
+        """Bytes retained by the backing allocation, including unselected rows."""
         return self._values.nbytes
 
     @property
     def device(self):
+        """Storage location of the backing array, cpu or gpu."""
         return "gpu" if isinstance(self._values, DeviceArray) else "cpu"
 
     def numpy(self):
+        """Return a read-only host row in selected view order. A device row requires readback."""
         a = self._values
         row = a.read_row(self._index) if isinstance(a, DeviceArray) else a[self._index]
         if self._camera and self._selection != tuple(range(len(row))):
@@ -118,6 +130,7 @@ class Packet:
         return readonly(row)
 
     def __dlpack_device__(self):
+        """Return the backing CUDA device kind and ordinal. Unshared storage raises BufferError."""
         if not isinstance(self._values, DeviceArray) or not self._values.shared:
             raise BufferError("Request shared device output or use packet.numpy().")
         return self._values.__dlpack_device__()

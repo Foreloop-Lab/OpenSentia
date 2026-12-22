@@ -43,22 +43,27 @@ class CameraHandle:
 
     @property
     def key(self):
+        """Name of the physical source camera stream."""
         return self._resolve().key
 
     @property
     def tick(self):
+        """Current host simulation tick."""
         return self._resolve().tick
 
     @property
     def branch_id(self):
+        """Source observer branch identifier."""
         return self._resolve().branch_id
 
     @property
     def calibration(self):
+        """Current camera calibration for this query handle."""
         return self._resolve().calibration
 
     @property
     def frame_resources(self):
+        """Return current renderer resource estimates without capturing an image."""
         return deepcopy(self._resolve().renderer.frame_resources)
 
     def project(self, point, eye_index=0):

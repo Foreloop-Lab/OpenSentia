@@ -1,10 +1,16 @@
-# Sessions and parallel worlds
+# Execution and devices
 
-[Python API](../API.md)
+[Index](INDEX.md)
+
+[Scene.validate](worlds.md#scenevalidate) resolves resources, layouts and clock constraints without sampling. It may open devices. Session accepts separate physics, rendering and sensor policies. Explicit unavailable requests fail. Automatic selection records effective devices and reasons in `execution`.
+
+The `batch` extra supports 1–128 homogeneous GPU worlds with compatible NVIDIA Vulkan/CUDA sharing. Each row has its own local clock, commands, seeds and delivery generation. Selected reads leave other rows queued. `capacity` bounds arrived unread blocks separately from in-flight results.
+
+[Plans](interfaces.md#returned-objects) · [Signals](data.md) · [Recording and recovery](recording.md) · [Fork example](../examples/fork.py)
 
 ## Session
 
-Single-world host. Use `with` for cleanup. Advance by duration, intervals, steps or ticks. `inspection_capacity` counts retained exposures. See [tutorials](../TUTORIALS.md).
+Single-world host. Use `with` for cleanup. Advance by duration, intervals, steps or ticks. `inspection_capacity` counts retained exposures.
 
 <!-- signature -->
 
@@ -24,13 +30,21 @@ Session(
 ) -> None
 ```
 
-`Session.observer_branches` · `Session.tick` · `Session.time` · `Session.calibration` · `Session.branch_id` · `Session.render`
+- `Session.observer_branches` — Read-only host routing identities, without live sampling objects.
+- `Session.tick` — Return the local simulation time in 48,000 Hz ticks.
+- `Session.time` — Return elapsed simulation time in seconds.
+- `Session.calibration` — Return the single observer's public signal and action geometry.
+- `Session.branch_id` — Identify the single observer's current delivery branch.
+- `Session.render` — Copy the resolved global rendering options, if visual sources exist.
+- `Session.execution` — A detached report of selected devices, policies and fallback reasons.
 
-[`src/opensentia/sensing/session.py`](../../src/opensentia/sensing/session.py)
+[`sensing/session.py`](../sensing/session.py)
 
 ### `Session.observer_definition`
 
 <!-- signature -->
+
+Return an editable copy for constructing another environment.
 
 ```text
 Session.observer_definition(observer: str | None = None) -> Observer
@@ -62,7 +76,7 @@ Session.port(observer: str | None = None) -> Port
 
 ### `Session.read`
 
-Read as the host. Acknowledgment progress is shared with [Port.read](signals.md#portread). Forward the same read to simultaneous viewers.
+Read as the host. Acknowledgment progress is shared with [Port.read](data.md#portread). Forward the same read to simultaneous viewers.
 
 <!-- signature -->
 
@@ -77,6 +91,8 @@ Session.read(
 ### `Session.oldest_cursor`
 
 <!-- signature -->
+
+Return the earliest retained cursor for this observer and branch.
 
 ```text
 Session.oldest_cursor(observer=None) -> Cursor
@@ -94,7 +110,7 @@ Session.stats(observer=None) -> dict
 
 ### `Session.record`
 
-Write an observer's authorized signals to a new recording with `with`. Verify after closing. See [tutorials](../TUTORIALS.md).
+Write an observer's authorized signals to a new recording with `with`. Verify after closing.
 
 <!-- signature -->
 
@@ -108,7 +124,7 @@ Session.record(
 
 ### `Session.act`
 
-Submit a group of actions on behalf of the sole observer. See [Port.act](signals.md#portact) for axes and limits.
+Submit a group of actions on behalf of the sole observer. See [Port.act](data.md#portact) for axes and limits.
 
 <!-- signature -->
 
@@ -133,6 +149,8 @@ Session.plan(observer: str | None = None) -> Plan
 
 <!-- signature -->
 
+Inspect effective sensor seeds, including explicit overrides.
+
 ```text
 Session.seed_report(observer=None) -> dict
 ```
@@ -140,6 +158,8 @@ Session.seed_report(observer=None) -> dict
 ### `Session.manifest`
 
 <!-- signature -->
+
+Copy the host execution report with definitions, devices and provenance.
 
 ```text
 Session.manifest() -> dict
@@ -198,9 +218,19 @@ Branch from the current state to vary actions after a shared past. Manage the re
 Session.fork() -> Self
 ```
 
+### `Session.close`
+
+<!-- signature -->
+
+Release environment resources once. Later simulation calls fail. Outstanding leases survive.
+
+```text
+Session.close()
+```
+
 ## Batch
 
-GPU executor for shared-topology worlds. Read, reset or copy by row. Identify samples by world and generation. See [independent resets](../TUTORIALS.md).
+GPU executor for shared-topology worlds. Read, reset or copy by row. Identify samples by world and generation.
 
 <!-- signature -->
 
@@ -217,13 +247,22 @@ Batch(
 ) -> None
 ```
 
-`Batch.calibration` · `Batch.tick` · `Batch.world_ticks` · `Batch.generations` · `Batch.actions` · `Batch.time` · `Batch.definition_id`
+- `Batch.calibration` — Return public calibration bound to row zero.
+- `Batch.tick` — Return the global scheduler tick at 48,000 Hz.
+- `Batch.world_ticks` — Return local ticks since each row's origin.
+- `Batch.generations` — Identify replacement generations in row order.
+- `Batch.actions` — Copy the public command limits and units.
+- `Batch.time` — Return global scheduler time in seconds. World ages can differ after reset.
+- `Batch.definition_id` — Identify the complete host batch definition.
+- `Batch.execution` — A detached report of selected devices, policies and fallback reasons.
 
-[`src/opensentia/batch.py`](../../src/opensentia/batch.py)
+[`batch.py`](../batch.py)
 
 ### `Batch.seed_report`
 
 <!-- signature -->
+
+Return effective sensor seeds in world row order.
 
 ```text
 Batch.seed_report() -> tuple[dict, ...]
@@ -242,6 +281,8 @@ Batch.calibration_for(world) -> Calibration
 ### `Batch.act`
 
 <!-- signature -->
+
+Submit commands for all worlds or a distinct subset at the current scheduler tick.
 
 ```text
 Batch.act(*, worlds=None, **commands) -> None
@@ -308,6 +349,8 @@ Batch.copy_world(source, targets) -> None
 
 <!-- signature -->
 
+Inspect the compiled host plan for one current row.
+
 ```text
 Batch.plan(world: int = 0) -> Plan
 ```
@@ -315,6 +358,8 @@ Batch.plan(world: int = 0) -> Plan
 ### `Batch.plugin_report`
 
 <!-- signature -->
+
+Inspect plugin execution and transfer details if a graph is active.
 
 ```text
 Batch.plugin_report() -> dict | None
@@ -324,6 +369,8 @@ Batch.plugin_report() -> dict | None
 
 <!-- signature -->
 
+Serialize privileged state including pending rows and plugin history.
+
 ```text
 Batch.snapshot() -> dict
 ```
@@ -331,6 +378,8 @@ Batch.snapshot() -> dict
 ### `Batch.restore`
 
 <!-- signature -->
+
+Restore a sealed batch with matching resources on a compatible device.
 
 ```text
 Batch.restore(snapshot, *, assets=(), plugins=()) -> Self
@@ -345,3 +394,41 @@ Create an independent branch of the whole batch, including pending rows and perc
 ```text
 Batch.fork() -> Self
 ```
+
+### `Batch.close`
+
+<!-- signature -->
+
+Release environment resources once. Later simulation calls fail. Outstanding leases survive.
+
+```text
+Batch.close()
+```
+
+## Devices
+
+`Devices(physics="cpu", rendering="gpu")` combines CPU physics with GPU rendering. Optical sensors must share the rendering device.
+
+<!-- signature -->
+
+```text
+Devices(
+    physics: str = 'auto',
+    rendering: str = 'auto',
+    sensors: str = 'auto',
+) -> None
+```
+
+[`execution.py`](../execution.py)
+
+## SentiaError
+
+`details` contains `code`, `field`, `witness`, `remedy` and `retriable`. Correct the input using the witness. After a fatal runtime error restore a good snapshot.
+
+<!-- signature -->
+
+```text
+SentiaError(code, field, remedy, *, retry=False, **witness)
+```
+
+[`errors.py`](../errors.py)

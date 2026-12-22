@@ -61,10 +61,12 @@ def _parser():
     cli = _Parser(
         prog="opensentia",
         description="Build a world, collect delivered signals and check a recording.",
-        epilog="Start here:\n  opensentia doctor\n  opensentia demo flight\n  opensentia init flight\n  opensentia run flight.yaml --duration 100ms\n\nUse --json for machine-readable output and errors.",
+        epilog="Installed reference:\n  opensentia docs --path\n\nExamples:\n  opensentia doctor\n  opensentia demo flight\n  opensentia init flight\n  opensentia run flight.yaml --duration 100ms\n\nUse --json for machine-readable output and errors.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
-    cli.add_argument("--version", action="version", version=PRODUCT_VERSION)
+    cli.add_argument(
+        "--version", action="version", version=PRODUCT_VERSION, help="Show the product version."
+    )
     cli.add_argument(
         "--json",
         action="store_true",
@@ -82,20 +84,25 @@ def _parser():
             epilog="Add --json for machine-readable results.",
         )
 
+    command("docs", "Print the installed Markdown index path.").add_argument(
+        "--path", action="store_true", help="Print the directory containing the reference."
+    )
     command("doctor", "Check installation, devices and optional packages.").add_argument(
         "--probe", action="store_true", help="Exercise CUDA transfers and Mitsuba contexts."
     )
     demo = command("demo", "Run an installed example. Defaults to flight.")
     names = ("flight", "same-now")
-    demo.add_argument("name", nargs="?", choices=names)
+    demo.add_argument("name", nargs="?", choices=names, help="Built-in scene. Defaults to flight.")
     demo.add_argument(
         "--list", action="store_true", help="List the installed examples without running."
     )
     init = command("init", "Create an editable flight YAML or paired same-now directory.")
-    init.add_argument("name", nargs="?", default="flight", choices=names)
+    init.add_argument(
+        "name", nargs="?", default="flight", choices=names, help="Template to export."
+    )
     init.add_argument("--out", type=Path, help="New file or pair directory.")
     validate = command("validate", "Compile the selected scene without sampling.")
-    validate.add_argument("scene", type=Path)
+    validate.add_argument("scene", type=Path, help="YAML or JSON scene file.")
     _options(validate)
     validate.add_argument(
         "--target",
@@ -112,7 +119,7 @@ def _parser():
     validate.add_argument("--capacity", type=int, help="Maximum unread delivery blocks.")
     validate.add_argument("--read-interval", help="Time between full drains, for example 20ms.")
     run = command("run", "Advance a recipe and record delivered signals.")
-    run.add_argument("scene", type=Path)
+    run.add_argument("scene", type=Path, help="YAML or JSON scene file.")
     for cmd in (demo, run):
         cmd.add_argument(
             "--out",
@@ -136,13 +143,19 @@ def _parser():
             "--snapshot", action="store_true", help="Save a privileged recovery snapshot."
         )
     inspect = command("inspect", "Summarize a scene, mesh, recording or capture directory.")
-    inspect.add_argument("path", type=Path)
-    inspect.add_argument("--scale", type=float)
-    inspect.add_argument("--up", choices=("Y", "Z"))
-    inspect.add_argument("--origin", choices=("center", "source", "base"))
-    inspect.add_argument("--filter-override", choices=("nearest", "bilinear", "trilinear"))
-    inspect.add_argument("--source")
-    inspect.add_argument("--license-name")
+    inspect.add_argument("path", type=Path, help="Recipe, mesh, recording or capture directory.")
+    inspect.add_argument("--scale", type=float, help="Mesh scale in metres per source unit.")
+    inspect.add_argument("--up", choices=("Y", "Z"), help="Up axis in the source mesh.")
+    inspect.add_argument(
+        "--origin", choices=("center", "source", "base"), help="Local mesh origin."
+    )
+    inspect.add_argument(
+        "--filter-override",
+        choices=("nearest", "bilinear", "trilinear"),
+        help="Texture filter override for import.",
+    )
+    inspect.add_argument("--source", help="Asset provenance for the import manifest.")
+    inspect.add_argument("--license-name", help="License declared for the source asset.")
     for name, description in (
         ("verify", "Verify a recording or a complete same-now run."),
         ("replay", "Export one exact, delivered exposure as a PNG."),
@@ -159,18 +172,28 @@ def _parser():
             position.add_argument("--time", help="Exact exposure end such as 200ms.")
             cmd.add_argument("--out", type=Path, required=True, help="New PNG path.")
     command("schema", "Describe supported recipe inputs.").add_argument(
-        "kind", nargs="?", choices=("scene",), default="scene"
+        "kind", nargs="?", choices=("scene",), default="scene", help="Recipe vocabulary."
     )
     plugins = command(
         "plugins", "Discover metadata or explicitly check a trusted perception plugin."
     )
-    plugins.add_argument("action", choices=("list", "info", "check"))
-    plugins.add_argument("name", nargs="?")
-    plugins.add_argument("--manifest", type=Path)
+    plugins.add_argument(
+        "action",
+        choices=("list", "info", "check"),
+        help="list and info read metadata. check loads trusted code.",
+    )
+    plugins.add_argument("name", nargs="?", help="Plugin ID for info or check.")
+    plugins.add_argument("--manifest", type=Path, help="Additional static plugin manifest.")
     connectors = command("connectors", "List connectors or run an explicitly selected provider.")
-    connectors.add_argument("action", choices=("list", "run"))
-    connectors.add_argument("name", nargs="?")
-    connectors.add_argument("arguments", nargs=argparse.REMAINDER)
+    connectors.add_argument(
+        "action",
+        choices=("list", "run"),
+        help="list reads metadata. run invokes a trusted provider.",
+    )
+    connectors.add_argument("name", nargs="?", help="Connector ID for run.")
+    connectors.add_argument(
+        "arguments", nargs=argparse.REMAINDER, help="Arguments passed to the selected provider."
+    )
     return cli
 
 
@@ -386,6 +409,10 @@ def _capture(env, args):
 
 
 def _dispatch(args):
+    if args.command == "docs":
+        index = Path(__file__).resolve().with_name("docs") / "INDEX.md"
+        require(index.is_file(), "docs", "Reinstall the complete wheel.", "DOCS_MISSING")
+        return dict(path=str(index.parent if args.path else index))
     if args.command == "connectors":
         from .connectors import API_VERSION, discover
 
@@ -556,6 +583,8 @@ def _counts(samples):
 
 
 def _human(cmd, result):
+    if cmd == "docs":
+        return result["path"]
     if cmd == "doctor":
         host = result["platform"]
         gpu = result["render"]["backends"]["wgpu"]

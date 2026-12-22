@@ -26,6 +26,7 @@ _UNITS = (
     "rad_s",
     "kg_m3",
     "kg_m2",
+    "m2",
     "pa",
     "rad",
     "kg",

@@ -86,9 +86,8 @@ def parse(path):
 def main():
     files = {
         p.relative_to(ROOT).as_posix()
-        for folder in (ROOT, DOCS, DOCS / "api")
+        for folder in (ROOT, DOCS, ROOT / "src" / "opensentia" / "docs")
         for p in folder.glob("*.md")
-        if p.name != "AGENTS.md"
     }
     translations = {p for p in files if p.endswith(".zh-CN.md")}
     if translations != {"README.zh-CN.md"} or any((DOCS / "package").glob("*.zh-CN.md")):
@@ -107,6 +106,8 @@ def main():
                 continue
             path, anchor = dest
             count += 1
+            if name.startswith("src/opensentia/") and not path.startswith("src/opensentia/"):
+                raise ValueError(f"Installed reference depends on a checkout: {name} -> {url}")
             if anchor and (path not in pages or anchor not in pages[path][1]):
                 raise ValueError(f"Missing anchor: {name} -> {url}")
             if (

@@ -1,8 +1,14 @@
 # Command-line reference
 
-[Installation](INSTALL.md) · [Fields](CONFIG.md) · [Agent instructions](../src/opensentia/AGENT.md)
+[Installation](INSTALL.md) · [Fields](CONFIG.md) · [Packaged reference](../src/opensentia/docs/INDEX.md)
 
 Run `opensentia` or `opensentia run --help`. Add `--json` before or after a subcommand for one structured result with `cli_schema`. Success writes to stdout and exits 0. Argument and controlled runtime failures exit 2 with `code`, `field`, `witness`, `remedy` and `retriable` on stderr. Third-party diagnostics remain visible. Help is always text.
+
+## `docs`
+
+`opensentia docs` prints the path to the installed Markdown index. `opensentia docs --path` prints its directory. With `--json` the selected path is in `path`. These commands do not open a browser, load providers or probe devices.
+
+[Command parameters](../src/opensentia/docs/cli.md) · [Local examples](../src/opensentia/docs/INDEX.md#examples)
 
 ## `doctor`
 

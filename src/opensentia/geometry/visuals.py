@@ -233,18 +233,22 @@ class MeshAsset:
 
     @property
     def digest(self):
+        """Content identity of the normalized asset and its import settings."""
         return self._digest
 
     @property
     def manifest(self):
+        """Return an independent copy of the source, license, import metadata and digest."""
         return decode(canonical(dict(self._manifest, sha256=self.digest)))
 
     @property
     def vertices(self):
+        """Return concatenated rest vertices in local metres."""
         return np.concatenate([s.vertices for s, m in self._static])
 
     @property
     def animated(self):
+        """Whether the asset has a time-dependent scene representation."""
         return self._data is not None
 
     def parts_at(self, time_s):
@@ -259,6 +263,12 @@ class MeshAsset:
         )
 
     def mass_properties(self, *, mass_kg=None, density_kg_m3=600.0):
+        """Return volume (m³), density (kg/m³), mass (kg), local center (m) and central inertia (kg·m²).
+
+        The static mesh must be closed and consistently wound. Integration assumes
+        uniform density and disjoint solids without self-intersections. An explicit
+        mass sets the density. This query leaves the dynamics unchanged.
+        """
         from .collision import mass_properties
 
         return mass_properties(self, mass_kg=mass_kg, density_kg_m3=density_kg_m3)
@@ -276,6 +286,7 @@ class MeshAsset:
             return None, exc.details["remedy"]
 
     def surfaces(self, anchor, time_s):
+        """Yield mesh and detached material pairs at time_s in seconds, placed at the anchor pose."""
         for surface, material in self._bound_surfaces(anchor, time_s):
             yield surface, deepcopy(material)
 

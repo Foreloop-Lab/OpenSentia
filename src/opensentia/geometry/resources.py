@@ -16,6 +16,8 @@ from ..storage import sha
 
 @dataclass(frozen=True)
 class ImportLimits:
+    """Per-import bounds on source bytes, texture edge length in pixels, total pixels and triangles."""
+
     bytes: int = 128 * 1024**2
     texture_edge: int = 8192
     pixels: int = 64 * 1024**2

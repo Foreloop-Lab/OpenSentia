@@ -85,6 +85,8 @@ def valid_image(item: dict) -> bool:
 
 @dataclass(frozen=True, slots=True)
 class Source:
+    """Identity of a delivery branch, observer, world row, generation, geometry and signal plan."""
+
     branch_id: str
     world: int
     generation: int
@@ -94,6 +96,7 @@ class Source:
     images: tuple[str, ...]
 
     def matches(self, branch_id, observer, world, generation):
+        """Test routing identity for a given branch, observer, world row and generation."""
         return (
             self.branch_id == branch_id
             and self.observer == observer
@@ -125,6 +128,7 @@ class Calibration(dict):
         )
 
     def verify(self, world: int) -> None:
+        """Raise CALIBRATION_MISMATCH if the world or public calibration differs from the binding."""
         require(
             self.source.world == world and sha(canonical(self)) == self.source.calibration_id,
             "calibration",

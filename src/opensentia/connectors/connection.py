@@ -28,6 +28,7 @@ class Connector:
         """Acquire resources on the consumer thread."""
 
     def send(self, packet):
+        """Consume one permitted Packet on the worker thread. Exceptions mark the connection failed."""
         raise NotImplementedError
 
     def close(self):
@@ -36,6 +37,8 @@ class Connector:
 
 @dataclass(frozen=True)
 class Context:
+    """Public subscription, calibration, action permissions and request callback passed to open."""
+
     observer: str
     stream: str
     world: int
@@ -50,6 +53,8 @@ class Context:
 
 @dataclass(frozen=True)
 class ActionRequest:
+    """A proposed command group tied to a specific exposure key, awaiting host action."""
+
     key: FrameKey
     commands: dict
 
@@ -242,16 +247,19 @@ class Connection:
         return self._offer(delivered(self, sample, index, poses))
 
     def publish_inspection(self, view):
+        """Offer a host view or rerender to an inspection subscription, preserving provenance."""
         from .packets import diagnostic
 
         return self._offer(diagnostic(self, view))
 
     def wait_ready(self, timeout=5.0):
+        """Wait up to timeout seconds and report whether the consumer has opened and is active."""
         with self._condition:
             self._condition.wait_for(lambda: self._started or self._closing, timeout)
             return self._started and not self._closing
 
     def flush(self, timeout=5.0):
+        """Wait up to timeout seconds for a ready, idle worker. Return False on failure or timeout."""
         with self._condition:
             return (
                 self._condition.wait_for(
@@ -265,6 +273,7 @@ class Connection:
             )
 
     def close(self, timeout=5.0):
+        """Request shutdown and discard pending action requests. Return True after clean closure."""
         with self._condition:
             self._closing = True
             self._action = None
@@ -274,6 +283,7 @@ class Connection:
         return self._closed and self.error is None
 
     def stats(self):
+        """Return queue, delivery, error and retained byte counts under the connection lock."""
         with self._condition:
             return dict(
                 self._counts,
@@ -348,5 +358,5 @@ class Connection:
 
 
 def connect(plugin, **options) -> Connection:
-    """Start a local connector. The host remains the only reader of its port."""
+    """Start a worker using connectors.Connection options. The host retains its port reader."""
     return Connection(plugin, **options)

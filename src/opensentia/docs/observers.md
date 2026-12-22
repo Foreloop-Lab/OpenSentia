@@ -1,10 +1,16 @@
-# Observers and sensors
+# Observers and motion
 
-[Python API](../API.md)
+[Index](INDEX.md)
+
+A rig is a tree of parent-relative frames. Each frame may have a prescribed trajectory or a controlled joint. A body mount follows a physical link. Multiple observers in Session share the world clock and have distinct ports. Batch supports one rig per row with shared topology and independent motion. Physical body mounts require Session.
+
+The built-in rigs cover mono, stereo, moving heads and eyes, and compound vision. Independent sensors may be attached to any configured frame. Cameras in one group have a common layout and timing. View order follows declaration or the explicit sensor order.
+
+[Sensor types](sensors.md) · [Port actions](data.md#portact) · [Motion example](../examples/fork.py)
 
 ## Observer
 
-Editable declaration. Start with `mono`, `stereo`, `head_eyes` or `compound`. `describe` compiles without sampling. See [observers](../OBSERVERS.md).
+Editable declaration. Start with `mono`, `stereo`, `head_eyes` or `compound`. `describe` compiles without sampling.
 
 <!-- signature -->
 
@@ -17,11 +23,13 @@ Observer(
 ) -> None
 ```
 
-[`src/opensentia/sensing/rig.py`](../../src/opensentia/sensing/rig.py)
+[`sensing/rig.py`](../sensing/rig.py)
 
 ### `Observer.to_dict`
 
 <!-- signature -->
+
+Encode the ordered rig and optional flow without runtime history.
 
 ```text
 Observer.to_dict() -> dict
@@ -31,6 +39,8 @@ Observer.to_dict() -> dict
 
 <!-- signature -->
 
+Parse a preset or explicit frame graph. Only supplied plugins are trusted.
+
 ```text
 Observer.parse(config: dict, *, plugins=()) -> Self
 ```
@@ -39,13 +49,15 @@ Observer.parse(config: dict, *, plugins=()) -> Self
 
 <!-- signature -->
 
+Begin a graph at a named source. Export permitted outputs explicitly.
+
 ```text
 Observer.pipeline(target='rgb', *, policy=None) -> Pipeline
 ```
 
 ### `Observer.use`
 
-Attach a plugin to a named input and choose an export name. See [perception plugins](../PLUGINS.md).
+Attach a plugin to a named input and choose an export name.
 
 <!-- signature -->
 
@@ -59,9 +71,13 @@ Observer.use(
 ) -> Self
 ```
 
+Named options include `name`, `names`, `joint`, `processing_ticks`, `delay_ticks`, `device`, `origin_radius_m`.
+
 ### `Observer.export`
 
 <!-- signature -->
+
+Restrict delivery to the named graph outputs.
 
 ```text
 Observer.export(*names) -> Self
@@ -71,6 +87,8 @@ Observer.export(*names) -> Self
 
 <!-- signature -->
 
+Make an independent editable definition.
+
 ```text
 Observer.copy() -> Self
 ```
@@ -79,13 +97,19 @@ Observer.copy() -> Self
 
 <!-- signature -->
 
+Add a local transform in metres and radians. Choose one parent or body mount and at most one controller.
+
 ```text
 Observer.add_frame(name: str, **kwargs: Unpack[Placement]) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`.
+
 ### `Observer.add_sensor`
 
 <!-- signature -->
+
+Attach a sensor to an existing frame or define a new placement inline.
 
 ```text
 Observer.add_sensor(
@@ -100,19 +124,23 @@ Observer.add_sensor(
 
 <!-- signature -->
 
+Replace placement or sensor parameters on a named node.
+
 ```text
 Observer.configure(name: str | None = None, **changes: object) -> Self
 ```
 
 ### `Observer.add_camera`
 
-Append a camera. Choose focal length in pixels or field of view in degrees. Synchronous cameras share layout, phase and latency. See [fields](../CONFIG.md#sensorcamera).
+Append a camera. Choose focal length in pixels or field of view in degrees. Synchronous cameras share layout, phase and latency.
 
 <!-- signature -->
 
 ```text
 Observer.add_camera(name: str, **kw: Unpack[CameraOptions]) -> Self
 ```
+
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`, `vfov_deg`, `hfov_deg`, `focal_px`, `principal_px`, `color`, `render`, `resolution`, `group`.
 
 ### `Observer.add_imu`
 
@@ -124,25 +152,37 @@ Sample local acceleration in m/s² and angular velocity in rad/s in the specifie
 Observer.add_imu(name: str, **kw: Unpack[Mounted]) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`.
+
 ### `Observer.add_microphone`
 
 <!-- signature -->
+
+Add contact sound samples. Ear spacing is in metres.
 
 ```text
 Observer.add_microphone(name: str, **kw: Unpack[AudioOptions]) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`, `ear_spacing_m`, `audio_range_m`, `audio_limit`.
+
 ### `Observer.add_touch`
 
 <!-- signature -->
+
+Measure pressure in Pa at a body contact mount.
 
 ```text
 Observer.add_touch(name: str, body: str, **kw: Unpack[TouchOptions]) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`, `pressure_area_m2`, `response_s`, `pressure_limit_pa`.
+
 ### `Observer.add_vibration`
 
 <!-- signature -->
+
+Sense contact vibration on the selected body.
 
 ```text
 Observer.add_vibration(
@@ -152,9 +192,13 @@ Observer.add_vibration(
 ) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`, `vibration_limit`.
+
 ### `Observer.add_joint_sensor`
 
 <!-- signature -->
+
+Sample joint coordinates and rates on a controlled frame.
 
 ```text
 Observer.add_joint_sensor(
@@ -163,6 +207,8 @@ Observer.add_joint_sensor(
     **kw: Unpack[TimingOptions],
 ) -> Self
 ```
+
+Named options include `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`.
 
 ### `Observer.add_echo`
 
@@ -178,9 +224,13 @@ Observer.add_echo(
 ) -> Self
 ```
 
+Named options include `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`.
+
 ### `Observer.add_receptors`
 
 <!-- signature -->
+
+Attach a calibrated array of directed samples to a frame.
 
 ```text
 Observer.add_receptors(
@@ -189,6 +239,8 @@ Observer.add_receptors(
     **kw: Unpack[ArrayOptions],
 ) -> Self
 ```
+
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `position_m`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `seed`, `frame`, `render`.
 
 ### `Observer.mono`
 
@@ -208,6 +260,8 @@ Observer.mono(
     **kw: Unpack[MonoPreset],
 ) -> Self
 ```
+
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `vfov_deg`, `hfov_deg`, `focal_px`, `principal_px`, `color`, `render`, `group`.
 
 ### `Observer.stereo`
 
@@ -230,6 +284,8 @@ Observer.stereo(
 ) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `vfov_deg`, `hfov_deg`, `focal_px`, `principal_px`, `color`, `render`.
+
 ### `Observer.head_eyes`
 
 Control head and eyes independently by default. Select joints with `head_motion` and `eye_motion`. Read axis order and units from `port.actions`.
@@ -249,9 +305,13 @@ Observer.head_eyes(
 ) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `vfov_deg`, `hfov_deg`, `focal_px`, `principal_px`, `color`, `render`, `group`, `position_m`, `seed`, `eye_joint`.
+
 ### `Observer.compound`
 
 <!-- signature -->
+
+Sample a receptor array or a dome with the requested count and angular coverage in degrees.
 
 ```text
 Observer.compound(
@@ -265,6 +325,8 @@ Observer.compound(
 ) -> Self
 ```
 
+Named options include `parent`, `yaw_pitch_roll_rad`, `pivot_m`, `joint`, `trajectory`, `mount`, `link`, `processing_ticks`, `noise_std`, `quantization`, `phase_ticks`, `frequency`, `delay`, `render`.
+
 ### `Observer.describe`
 
 Compile for a world and device. Inspect layout, calibration and resources without producing samples.
@@ -274,6 +336,8 @@ Compile for a world and device. Inspect layout, calibration and resources withou
 ```text
 Observer.describe(world, **options: Unpack[CompileOptions]) -> dict
 ```
+
+Named options include `render`, `device`, `output`, `actuators`, `devices`, `deterministic`, `name`, `stream_seed`.
 
 ## Frame
 
@@ -294,11 +358,11 @@ Frame(
 ) -> None
 ```
 
-[`src/opensentia/sensing/rig.py`](../../src/opensentia/sensing/rig.py)
+[`sensing/rig.py`](../sensing/rig.py)
 
 ## Joint
 
-Translation axes precede rotation axes. Default velocity drives use m/s and rad/s. See [control](../TUTORIALS.md).
+Translation axes precede rotation axes. Default velocity drives use m/s and rad/s.
 
 <!-- signature -->
 
@@ -313,13 +377,15 @@ Joint(
 ) -> None
 ```
 
-`Joint.axis_names`
+- `Joint.axis_names` — Return ordered names for canonical local axes, or an empty tuple for a custom basis.
 
-[`src/opensentia/sensing/rig.py`](../../src/opensentia/sensing/rig.py)
+[`sensing/rig.py`](../sensing/rig.py)
 
 ### `Joint.rotation`
 
 <!-- signature -->
+
+Build a rotation joint on ordered local axes. Angles are radians and rates are rad/s.
 
 ```text
 Joint.rotation(axes=('yaw', 'pitch', 'roll'), **kwargs)
@@ -329,6 +395,8 @@ Joint.rotation(axes=('yaw', 'pitch', 'roll'), **kwargs)
 
 <!-- signature -->
 
+Build a translation joint on ordered local axes. Positions are metres and rates are m/s.
+
 ```text
 Joint.translation(axes=('x', 'y', 'z'), **kwargs)
 ```
@@ -336,6 +404,8 @@ Joint.translation(axes=('x', 'y', 'z'), **kwargs)
 ### `Joint.free`
 
 <!-- signature -->
+
+Build six coordinates in x, y, z (m), yaw, pitch, roll (rad) order with Joint options.
 
 ```text
 Joint.free(**kwargs)
@@ -357,7 +427,7 @@ Drive(
 ) -> None
 ```
 
-[`src/opensentia/sensing/rig.py`](../../src/opensentia/sensing/rig.py)
+[`sensing/rig.py`](../sensing/rig.py)
 
 ## Trajectory
 
@@ -373,133 +443,14 @@ Trajectory(
 ) -> None
 ```
 
-[`src/opensentia/sensing/trajectory.py`](../../src/opensentia/sensing/trajectory.py)
+[`sensing/trajectory.py`](../sensing/trajectory.py)
 
 ### `Trajectory.sample`
 
 <!-- signature -->
 
+Return pose and incoming rates. No motion has elapsed at tick zero.
+
 ```text
 Trajectory.sample(tick)
-```
-
-## Sensor
-
-Sensor declaration. Prefer modality helpers such as `Observer.add_camera`. Check [recipe fields](../CONFIG.md) for timing and constraints.
-
-<!-- signature -->
-
-```text
-Sensor(kind=None, *args, **kwargs)
-```
-
-`Sensor.device_key`
-
-[`src/opensentia/sensing/modalities.py`](../../src/opensentia/sensing/modalities.py)
-
-## ReceptorArray
-
-Define receptor directions, origins, angles, weights and responses. Index arrays by receptor. See [compound eyes](../OBSERVERS.md).
-
-<!-- signature -->
-
-```text
-ReceptorArray(
-    directions: tuple,
-    origins_m: tuple = (0.0, 0.0, 0.0),
-    acceptance_deg: object = 0.0,
-    samples: int = 1,
-    weights: tuple = (),
-    gain: object = 1.0,
-    sensitivity: tuple = (1.0, 1.0, 1.0),
-    channels: int = 3,
-    exposure_ticks: object = 0,
-    noise_std: object = 0.0,
-    method: str = 'direct',
-    face_px: int = 128,
-) -> None
-```
-
-[`src/opensentia/sensing/arrays.py`](../../src/opensentia/sensing/arrays.py)
-
-### `ReceptorArray.timing`
-
-<!-- signature -->
-
-```text
-ReceptorArray.timing()
-```
-
-### `ReceptorArray.dome`
-
-<!-- signature -->
-
-```text
-ReceptorArray.dome(count, coverage_deg=180, *, radius_m=0.0, **kw)
-```
-
-### `ReceptorArray.grid`
-
-<!-- signature -->
-
-```text
-ReceptorArray.grid(columns, rows, span_deg=(120, 80), **kw)
-```
-
-### `ReceptorArray.layout`
-
-<!-- signature -->
-
-```text
-ReceptorArray.layout()
-```
-
-### `ReceptorArray.calibration`
-
-<!-- signature -->
-
-```text
-ReceptorArray.calibration()
-```
-
-### `ReceptorArray.rays`
-
-<!-- signature -->
-
-```text
-ReceptorArray.rays()
-```
-
-## Actuator
-
-Body actuator. Apply world force in N or torque in N·m through an authorized port. Positive `duration` is required. Optional `delay` and duration must be exact multiples of the physics step.
-
-<!-- signature -->
-
-```text
-Actuator(
-    body: str,
-    kind: str,
-    limit: float,
-    duration: str,
-    delay: str = '0ms',
-) -> None
-```
-
-[`src/opensentia/sensing/actions.py`](../../src/opensentia/sensing/actions.py)
-
-### `Actuator.validate`
-
-<!-- signature -->
-
-```text
-Actuator.validate(world)
-```
-
-### `Actuator.prepare`
-
-<!-- signature -->
-
-```text
-Actuator.prepare(value)
 ```

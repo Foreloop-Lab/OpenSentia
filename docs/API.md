@@ -1,8 +1,8 @@
 # Python API
 
-Import these objects from `opensentia`. Each link leads to signatures, methods and implementation. Signatures omit `self`. `Unpack` lists named options. The wheel includes type information.
+The [offline API index](../src/opensentia/docs/INDEX.md) covers all top-level exports, plugin interfaces and returned objects. Signatures omit `self`. The wheel includes type information and the same Markdown files. `opensentia docs --path` prints their directory.
 
-[Read](api/signals.md#portread) · [Act](api/signals.md#portact) · [Stereo](api/observers.md#observerstereo) · [Timing](REFERENCE.md) · [Errors](api/recipes.md#sentiaerror)
+[Read](../src/opensentia/docs/data.md#portread) · [Act](../src/opensentia/docs/data.md#portact) · [Stereo](../src/opensentia/docs/observers.md#observerstereo) · [Timing](REFERENCE.md) · [Errors](../src/opensentia/docs/execution.md#sentiaerror)
 
 ## From definition to execution
 
@@ -31,30 +31,4 @@ Edit `Scene`, then use `run` for one session or `batch` for GPU worlds. Validati
 
 Positions, dimensions, observer parameters and actions accept correctly shaped NumPy arrays and numeric scalars, e.g. `port.act(left_eye={"yaw": np.float32(0.6), "pitch": 0})`. Batch actions have one row per selected world. Integer fields require integers. Numeric inputs reject booleans, nonfinite values, object arrays and invalid shapes. GPU tensors are never implicitly read back.
 
-## Sessions and parallel worlds
-
-[`Session`](api/runtime.md#session) · [`Batch`](api/runtime.md#batch)
-
-## Ports and signals
-
-[`Port`](api/signals.md#port) · [`Observation`](api/signals.md#observation) · [`Sample`](api/signals.md#sample) · [`Cursor`](api/signals.md#cursor) · [`Stream`](api/signals.md#stream) · [`RGBFrame`](api/signals.md#rgbframe) · [`rgb_frame`](api/signals.md#rgb_frame) · [`DeviceArray`](api/signals.md#devicearray)
-
-## Observers and sensors
-
-[`Observer`](api/observers.md#observer) · [`Frame`](api/observers.md#frame) · [`Joint`](api/observers.md#joint) · [`Drive`](api/observers.md#drive) · [`Trajectory`](api/observers.md#trajectory) · [`Sensor`](api/observers.md#sensor) · [`ReceptorArray`](api/observers.md#receptorarray) · [`Actuator`](api/observers.md#actuator)
-
-## Worlds and assets
-
-[`World`](api/world.md#world) · [`environment`](api/world.md#environment) · [`Body`](api/world.md#body) · [`MeshAsset`](api/world.md#meshasset) · [`ImportLimits`](api/world.md#importlimits) · [`Collider`](api/world.md#collider) · [`fit_hulls`](api/world.md#fit_hulls) · [`static_surface`](api/world.md#static_surface) · [`Canvas`](api/world.md#canvas) · [`Layer`](api/world.md#layer)
-
-## Recording and connections
-
-[`Recording`](api/recording.md#recording) · [`ReadReceipt`](api/recording.md#readreceipt) · [`RGBMailbox`](api/recording.md#rgbmailbox) · [`Connector`](api/recording.md#connector) · [`connect`](api/recording.md#connect)
-
-## Host inspection
-
-[`inspect_frame`](api/inspection.md#inspect_frame) · [`inspect_exposure`](api/inspection.md#inspect_exposure) · [`inspect_views`](api/inspection.md#inspect_views) · [`inspect_visibility`](api/inspection.md#inspect_visibility) · [`inspect_observer`](api/inspection.md#inspect_observer) · [`inspect_receptors`](api/inspection.md#inspect_receptors) · [`inspect_cues`](api/inspection.md#inspect_cues) · [`compare_rgb`](api/inspection.md#compare_rgb) · [`compare_signals`](api/inspection.md#compare_signals)
-
-## Recipes and errors
-
-[`Scene`](api/recipes.md#scene) · [`SceneDiff`](api/recipes.md#scenediff) · [`Render`](api/recipes.md#render) · [`Devices`](api/recipes.md#devices) · [`ticks`](api/recipes.md#ticks) · [`scene_schema`](api/recipes.md#scene_schema) · [`SentiaError`](api/recipes.md#sentiaerror)
+[Public interfaces by topic](../src/opensentia/docs/INDEX.md) · [Extension interfaces](../src/opensentia/docs/interfaces.md)

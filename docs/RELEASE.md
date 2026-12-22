@@ -1,6 +1,6 @@
 # Release checklist
 
-A maintainer approves each release. The product, Python package and Cargo spellings for this release are `0.0.1alpha1`, `0.0.1a1` and `0.0.1-alpha.1`. Keep schema and plugin revisions independent. Record scientific impact and migration in the [change log](../CHANGELOG.md).
+A maintainer approves each release. The product, Python package and Cargo spellings for this release are `0.0.1alpha2`, `0.0.1a2` and `0.0.1-alpha.2`. Keep schema and plugin revisions independent. Record scientific impact and migration in the [change log](../CHANGELOG.md).
 
 ## Review the source
 
@@ -43,10 +43,10 @@ python tools/audit_wheels.py dist/staging --out dist/staging/audit.json
 **For each approved alpha**, wait for [Checks](https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/checks.yml) on the exact `main` push. Review the `build-inventory` and `checked-pair` artifacts. Confirm that the tag matches both wheel versions. Use a new tag for each version. For example, at the reviewed commit:
 
 ```bash
-git tag v0.0.1a1
-git push origin refs/tags/v0.0.1a1
+git tag v0.0.1a2
+git push origin refs/tags/v0.0.1a2
 gh variable set ENABLE_PYPI --body true
-gh workflow run publish.yml --ref v0.0.1a1 -f confirm=v0.0.1a1
+gh workflow run publish.yml --ref v0.0.1a2 -f confirm=v0.0.1a2
 ```
 
 Follow [the publish run](https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/publish.yml). The workflow checks the tag and the latest `main` push run for that commit. It downloads only that run's audited wheels, verifies the filenames and hashes, and obtains a short-lived [PyPI publishing identity](https://docs.pypi.org/trusted-publishers/using-a-publisher/). If artifacts expired, rerun Checks for the same commit and review the new artifacts. Branch and tag pushes alone never publish.

@@ -1,4 +1,8 @@
-"""OpenSentia: a local physical world with causal, clocked sensors."""
+"""OpenSentia simulates physical worlds with causal, clocked sensors.
+
+The installed Markdown reference starts at docs/INDEX.md next to this module.
+The command opensentia docs --path prints its local directory.
+"""
 
 from .batch import Batch
 from .comparison import SceneDiff, compare_signals

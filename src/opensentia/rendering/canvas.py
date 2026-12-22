@@ -11,6 +11,8 @@ from .config import SCHEMA, resolve
 
 @dataclass(frozen=True)
 class Layer:
+    """A planar circle or polygon with points in metres and integer drawing order."""
+
     kind: str
     points: tuple
     height: int
@@ -40,6 +42,7 @@ class Layer:
             require(self.radius_m == 0, "radius_m", "Remove the radius from polygons.")
 
     def inside(self, x, y):
+        """Return a Boolean mask for broadcastable x and y coordinate arrays in metres."""
         if self.kind == "circle":
             u, v = self.points[0]
             return (x - u) ** 2 + (y - v) ** 2 <= self.radius_m**2
@@ -54,11 +57,19 @@ class Layer:
 
 @dataclass(frozen=True)
 class Canvas:
+    """Planar canvas with width and height in pixels and horizontal span in metres."""
+
     size_px: tuple = (192, 108)
     span_m: float = 3.2
     background: tuple = (16, 29, 44)
 
     def draw(self, layers, profile="color2d", *, device="auto", output="numpy"):
+        """Rasterize layers in ascending height order to uint8 [height, width, 3] at pixel centers.
+
+        The origin is at bottom left with +Y up. Later layers cover earlier layers.
+        color2d uses RGB and mono2d uses binary ink. CPU returns NumPy. Device and
+        DLPack outputs require GPU support. There is no stereo axis.
+        """
         cfg = resolve(
             profile if isinstance(profile, dict) else dict(schema=SCHEMA, profile=profile)
         )["settings"]

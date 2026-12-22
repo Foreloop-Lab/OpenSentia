@@ -78,6 +78,7 @@ class Body:
 
     @property
     def has_inertial_override(self):
+        """Whether any of mass, center of mass or inertia was supplied explicitly."""
         return any(x is not None for x in (self.mass_kg, self.center_of_mass_m, self.inertia_kg_m2))
 
     def __post_init__(self):

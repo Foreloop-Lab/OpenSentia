@@ -190,6 +190,8 @@ class Flow:
 
 
 class Pipeline:
+    """A cursor over named channels in an observer graph. Native policy disallows device transfers."""
+
     def __init__(self, observer, target, policy=None):
         self._owner = observer
         if observer._flow is None:
@@ -199,9 +201,16 @@ class Pipeline:
         self.keys = (target,) if isinstance(target, str) else tuple(target)
 
     def branch(self):
+        """Return a separate cursor sharing the same observer, graph and current upstream samples."""
         return Pipeline(self._owner, self.keys)
 
     def use(self, op, **kw):
+        """Append a node and move to its outputs, or expand a configured preset.
+
+        Node options include name or names, joint (default false), processing_ticks
+        and delay_ticks (default zero) and device (auto, cpu or gpu). Sampling accepts
+        origin_radius_m for bounded offsets. process and encode share this interface.
+        """
         op = instance(op)
         if isinstance(op, Preset):
             check(not kw, "Configure a preset on its instance.")
@@ -211,6 +220,7 @@ class Pipeline:
         return self
 
     def sampling(self, op, **options):
+        """Attach a Sampling node to a single camera source before image formation."""
         check(isinstance(instance(op), Sampling), "Select a Sampling plugin.")
         return self.use(op, **options)
 
@@ -218,5 +228,6 @@ class Pipeline:
     encode = use
 
     def export(self):
+        """Authorize the current outputs for port delivery and return the owning Observer."""
         self.flow.export(*self.keys)
         return self._owner

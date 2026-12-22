@@ -56,7 +56,7 @@ world.add_mesh("gate", bridge, (0, 1, 1.1), mobility="fixed", contact=False)
 print(bridge.manifest["triangles"])
 ```
 
-See [mesh assets](api/world.md#meshasset).
+See [mesh assets](../src/opensentia/docs/assets.md#meshasset).
 
 ## 03 Eye order
 
@@ -128,7 +128,7 @@ for command in ({"left_eye": [0.6, 0]}, {"head": [0, 0.6]}, {"head": [0.3, 0]}):
         print((before != after).any(axis=(1, 2, 3)).tolist())
 ```
 
-Move left. Follow `port.actions` for axis order. Translation uses m/s and rotation rad/s. Echo confirms acceptance only. See [joints](api/observers.md#joint).
+Move left. Follow `port.actions` for axis order. Translation uses m/s and rotation rad/s. Echo confirms acceptance only. See [joints](../src/opensentia/docs/observers.md#joint).
 
 ## 06 Three clocks
 
@@ -176,7 +176,7 @@ print(frame.timing, frame.read_tick)
 print([(r.first, r.stop, r.tick) for r in record.read_receipts])
 ```
 
-Try `rgb_at(0)`. Arrival 1,040 is not an exposure key. Rerun in a fresh directory. Receipt batch intervals are half-open. See [recording](api/recording.md#recording).
+Try `rgb_at(0)`. Arrival 1,040 is not an exposure key. Rerun in a fresh directory. Receipt batch intervals are half-open. See [recording](../src/opensentia/docs/recording.md#recording).
 
 ## 08 Fork
 

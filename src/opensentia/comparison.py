@@ -186,7 +186,14 @@ def compare_signals(
     rtol: float = 0.0,
     readback: bool = False,
 ) -> dict:
-    """Compare two delivered reads, streams or recordings. Float tolerances are opt-in."""
+    """Compare delivered reads, streams or recordings with optional float tolerances.
+
+    Recording blocks pair by release tick, then rows by exposure end. Different
+    release ticks count as missing blocks even for identical pixels. For common
+    image exposures, Recording.rgb_ticks and rgb_at expose the exposure index.
+    Timing, values, layout, calibration and read receipts are distinct checks.
+    Device payload comparison requires readback=True.
+    """
     atol = number(atol, "atol", 0, 1e38)
     rtol = number(rtol, "rtol", 0, 1e38)
     require(type(readback) is bool, "readback", "Use an explicit boolean.")

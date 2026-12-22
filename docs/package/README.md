@@ -60,3 +60,11 @@ Over 30 frames the ball’s horizontal offset from the image center goes from `+
 - **What reached the agent?** Each port exposes only authorized samples that have arrived. The host can inspect the world separately.
 - **What changed?** Fork a running simulation with its sensor history and pending samples, then vary one action.
 - **Can someone check it?** Save an `.osr` recording. Verify its integrity and compare exposure, arrival and read times.
+
+## For AI assistants and developers
+
+The Markdown reference and standalone examples ship with the package. The following command prints the local directory containing `INDEX.md`.
+
+```bash
+opensentia docs --path
+```

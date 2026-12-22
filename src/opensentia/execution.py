@@ -34,6 +34,7 @@ class Render:
 
     @classmethod
     def parse(cls, value):
+        """Accept an existing Render by reference or build one from a profile name or copied mapping."""
         if isinstance(value, cls):
             return value
         if isinstance(value, str):

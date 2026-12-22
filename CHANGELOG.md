@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.1a2
+
+### Added
+
+- Bundled an offline Markdown reference covering the Python API, scene fields, commands, perception plugins and connectors. Run `opensentia docs` for the index file or `opensentia docs --path` for its directory.
+- Included two standalone CPU examples for stereo timing and independent changes to a forked environment.
+
+### Changed
+
+- Moved the API reference from `docs/api/` to [the package directory](src/opensentia/docs/INDEX.md) and expanded Python docstrings and CLI help.
+- Added the square metre unit to scene field descriptions. Simulation behavior, recording formats and plugin API revisions are unchanged.
+
 ## 0.0.1a1
 
 ### Security

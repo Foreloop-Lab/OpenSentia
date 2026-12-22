@@ -42,6 +42,7 @@ class Plan:
         object.__setattr__(self, "digest", sha(self.payload))
 
     def describe(self) -> dict:
+        """Return a detached description of the compiled streams, clocks, devices and host identities."""
         return decode(self.payload)
 
 

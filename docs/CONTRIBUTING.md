@@ -49,7 +49,7 @@ Review `git diff --check` and `git diff --cached`. For a small change use `git a
 
 ## Maintaining docs
 
-Edit reader guides in the website workspace. The repository keeps English snapshots for offline use and runnable examples. Keep the two root README files in sync. Run `python tools/reference.py` with the base dependencies to check API signatures, recipe fields and the package description. Use `python tools/reference.py --write` to refresh generated content. The package description comes from the English README. Keep method notes between the heading and `<!-- signature -->`.
+Edit reader guides in the website workspace. The repository keeps English snapshots for offline use and runnable examples. Keep the two root README files in sync. Run `python tools/reference.py` with the base dependencies to check API signatures, recipe fields and the package description. The [technical reference](../src/opensentia/docs/INDEX.md) lives inside the package. Each top-level Python export has one topic heading. Use `python tools/reference.py --write` to refresh the installed index, signatures, extension API, CLI options and fields. The package description comes from the English README. Keep method notes between the heading and `<!-- signature -->`.
 
 With the `dev` extra installed, run the following check at the repository root.
 

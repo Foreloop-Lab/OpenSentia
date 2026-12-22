@@ -1,5 +1,7 @@
 # Connector plugins
 
+[Offline connector API](../src/opensentia/docs/interfaces.md#connector-plugins)
+
 `opensentia.connectors` exposes host API `"0.0.1alpha0"`. The host forwards a selected row from an ordinary read to a viewer, device or local process. Slow or disconnected viewers need not block the study. For sampling and encoding use [perception plugins](PLUGINS.md).
 
 ## Run a local connector

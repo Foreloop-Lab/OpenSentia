@@ -89,26 +89,20 @@ with Scene(world, eyes, render="flat3d").run(device="cpu") as env:
 - **什么条件发生了变化？** 从运行中的仿真分叉，保留感官历史和在途样本，只改变一个动作。
 - **别人如何核验？** 保存 `.osr` 录制，核验完整性，并对照曝光、到达和应用读取的时刻。
 
+## 给 AI 助手和开发者
+
+安装包自带 [Markdown 技术参考](src/opensentia/docs/INDEX.md)和独立示例。以下命令打印 `INDEX.md` 所在的本地目录。
+
+```bash
+opensentia docs --path
+```
+
 <!-- package:end -->
 ## 实验示例
 
 - [遮挡与换位](examples/bench.py) · 侧向移动能让两只眼睛都看到被遮挡的物体吗？
 - [主动视觉](examples/active_vision.py) · 保持头部静止，只转动眼睛，画面会怎样变化？
 - [多模态接触](examples/contact.py) · 积木桥落地时，触觉、声音和下一帧图像哪个先到？需要 `physics` 附加依赖。
-
-## 给 AI 编程助手
-
-编程助手可以通过结构化输出检查场景定义、生成配方并验证录制。在新的工作目录中运行以下命令。
-
-```bash
-opensentia schema scene --json
-opensentia init flight --json
-opensentia validate flight.yaml --device cpu --json
-opensentia run flight.yaml --device cpu --duration 100ms --out experiment --json
-opensentia verify experiment --json
-```
-
-预检、错误处理和安全重试见[操作指南](src/opensentia/AGENT.md)。
 
 ## 文档
 

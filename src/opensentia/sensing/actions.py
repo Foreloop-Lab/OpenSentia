@@ -34,6 +34,7 @@ class Actuator:
             object.__setattr__(self, "_" + key, span)
 
     def validate(self, world):
+        """Check the target body, backend and whole-step duration and delay without scheduling an action."""
         step = period_ticks(world.physics_hz)
         for key, span in (("duration", self._duration), ("delay", self._delay)):
             require(
@@ -56,6 +57,7 @@ class Actuator:
         )
 
     def prepare(self, value):
+        """Validate the SI magnitude and return echo components for a joint effort or world-space vector."""
         if self.kind == "joint_force":
             value = number(value, "joint_force", -self.limit, self.limit)
             echo = [value]

@@ -43,6 +43,7 @@ class Lifetime(Generic[_E]):
 
     @property
     def execution(self):
+        """A detached report of selected devices, policies and fallback reasons."""
         return deepcopy(self._execution)
 
     def guard(self):
@@ -67,6 +68,7 @@ class Lifetime(Generic[_E]):
         return resource
 
     def close(self):
+        """Release environment resources once. Later simulation calls fail. Outstanding leases survive."""
         if not self.closed:
             self.closed = True
             try:

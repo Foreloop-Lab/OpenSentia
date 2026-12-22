@@ -15,7 +15,7 @@ After [installation](INSTALL.md), [read the first pair](TUTORIALS.md#01-first-fr
 ## Connect research code
 
 - **Models and controllers**. [From pixels to actions](MODELS.md) passes a delivered left image to a controller. DLPack consumers can share device data.
-- **AI research assistants**. [CLI](CLI.md) preflight, execution and verification. See [recipe errors](CONFIG.md), [operator instructions](../src/opensentia/AGENT.md) and [automation](../tools/agent_example.py). Operators and agents receiving observations have different privileges.
+- **AI assistants and automation**. The [package guide](../src/opensentia/AGENT.md) links to the [offline reference](../src/opensentia/docs/INDEX.md) and standalone examples. `opensentia docs --path` prints the installed directory. [CLI example](../tools/agent_example.py).
 - **Extensions**. [Perception plugins](PLUGINS.md) customize sampling and representations. [Connectors](CONNECTORS.md) forward selected deliveries to external devices.
 
 ## Reference and development

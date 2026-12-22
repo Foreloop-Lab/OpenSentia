@@ -121,14 +121,17 @@ class Joint:
 
     @classmethod
     def rotation(cls, axes=("yaw", "pitch", "roll"), **kwargs):
+        """Build a rotation joint on ordered local axes. Angles are radians and rates are rad/s."""
         return cls(axes, **kwargs)
 
     @classmethod
     def translation(cls, axes=("x", "y", "z"), **kwargs):
+        """Build a translation joint on ordered local axes. Positions are metres and rates are m/s."""
         return cls(axes, len(axes), **kwargs)
 
     @classmethod
     def free(cls, **kwargs):
+        """Build six coordinates in x, y, z (m), yaw, pitch, roll (rad) order with Joint options."""
         return cls(("x", "y", "z", "yaw", "pitch", "roll"), 3, **kwargs)
 
 

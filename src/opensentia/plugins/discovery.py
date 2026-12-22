@@ -11,6 +11,7 @@ GROUP = "opensentia.plugins"
 
 
 def discover(manifest=None):
+    """Return installed entry points and optional local manifest metadata without loading providers."""
     rows = []
     for ep in entry_points(group=GROUP):
         rows.append(
@@ -43,6 +44,7 @@ def discover(manifest=None):
 
 
 def info(name, manifest=None):
+    """Return metadata for one unambiguous plugin ID without executing its implementation."""
     matches = [x for x in discover(manifest) if x["id"] == plugin_id(name)]
     require(
         matches,

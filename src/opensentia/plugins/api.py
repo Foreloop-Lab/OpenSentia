@@ -90,19 +90,24 @@ class Layout:
         canonical(self.calibration)
 
     def with_changes(self, **kw):
+        """Return a new validated layout with the specified field replacements."""
         return replace(self, **kw)
 
     @property
     def size(self):
+        """Number of scalar components in one sample, including any view axis."""
         return math.prod(self.shape)
 
     @property
     def grouped(self):
+        """Whether the leading sample axis is the view axis."""
         return self.axes[0] == "view"
 
 
 @dataclass(frozen=True)
 class Context:
+    """Node-local sample interval in ticks, optional eye and derived seed. No world access."""
+
     tick: int
     start_tick: int
     eye: str | None
@@ -111,9 +116,11 @@ class Context:
 
     @property
     def seconds(self):
+        """Sample end time in simulated seconds."""
         return self.tick / self.clock_hz
 
     def rng(self, stream=0):
+        """Return a fresh NumPy generator keyed by node seed, sample end tick and stream number."""
         return np.random.default_rng([self.seed, self.tick, stream])
 
 
@@ -142,6 +149,8 @@ class Plugin:
 
 
 class Sampling(Plugin):
+    """Replace camera acquisition with a local receptor plan before rendering."""
+
     kind = "sampling"
 
     def plan(self, camera):
@@ -150,9 +159,12 @@ class Sampling(Plugin):
 
 
 class Processor(Plugin):
+    """A trusted transform of authorized samples with optional explicit, scoped history."""
+
     kind = "processor"
 
     def declare(self, inputs):
+        """Map input layouts to one layout or named layouts. The default preserves a single input."""
         check(len(inputs) == 1, "Declare the output layout of a multi-input node.")
         return inputs[0]
 
@@ -160,33 +172,45 @@ class Processor(Plugin):
         """Prepare immutable tables once for this execution plan."""
 
     def initial(self):
+        """Create independent state for one history scope. The default is an empty mapping."""
         return {}
 
     def run(self, values, context, state):
+        """Map read-only NumPy inputs, sample context and mutable state to declared CPU outputs."""
         raise NotImplementedError
 
     def wgsl(self, inputs):
+        """Return a WGSL compute description for these input layouts or None for CPU-only support."""
         return None
 
     def reset(self, state):
+        """Return replacement state for a reset scope. The default calls initial()."""
         return self.initial()
 
     def snapshot(self, state):
+        """Return serializable history for one scope. The default returns the state itself."""
         return state
 
     def restore(self, saved):
+        """Reconstruct one history scope from saved data. The default returns the supplied data."""
         return saved
 
 
 class Encoder(Processor):
+    """A processing node whose output can change shape, representation and calibration."""
+
     kind = "encoder"
 
 
 class Transducer(Processor):
+    """A processing node that maps a sampled stimulus to a sensory response."""
+
     kind = "transducer"
 
 
 class Preset(Plugin):
+    """A reusable graph expansion into ordinary pipeline nodes and exports."""
+
     kind = "preset"
 
     def expand(self, pipeline):

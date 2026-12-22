@@ -48,6 +48,7 @@ class Collider:
             require(not self.vertices, "vertices", "Use vertices only on hulls.")
 
     def append(self, asset):
+        """Append this local shape and pose to a compound collision asset in place."""
         options = dict(angles=self.angles_rad)
         if self.kind in ("hull", "prism"):
             # MuJoCo integrates the compiled convex mesh. Do not infer mass from its box.
@@ -59,6 +60,7 @@ class Collider:
 
     @classmethod
     def capsule(cls, start, end, radius):
+        """Create a capsule from two distinct end-cap centers and a radius, in body-local metres."""
         a, b = np.asarray(vector(start, "start")), np.asarray(vector(end, "end"))
         axis = b - a
         length = float(np.linalg.norm(axis))

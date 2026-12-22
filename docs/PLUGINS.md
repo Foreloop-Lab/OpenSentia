@@ -1,5 +1,7 @@
 # Perception plugin guide
 
+[Offline plugin API](../src/opensentia/docs/interfaces.md#perception-plugins)
+
 [Start](../README.md) · [Observers](OBSERVERS.md) · [Three examples](../examples/perception.py) · [Recipe](../examples/filtered.yaml)
 
 `opensentia.plugins` acts before delivery. Use [connectors](CONNECTORS.md) for already delivered signals. Plugin API, flow and example versions start with the string `"0.0.1alpha0"`. See the [manifest](../examples/plugins.json).

@@ -14,7 +14,11 @@ CONTACT_CHANNELS = frozenset(("sound", "vibration", "touch"))
 
 @dataclass(frozen=True)
 class Sensor:
-    """Named modality mounted on a frame. Rates divide 48,000 Hz and delays use clock ticks."""
+    """Sensor dispatch requires kind and frame. Each kind accepts its own fields from schema scene.
+
+    Rates divide 48,000 Hz. Transmission delay accepts ms, s or ticks. Phase and processing
+    use integer ticks. A missing frequency is resolved when the observer is compiled.
+    """
 
     kind: str
     frame: str

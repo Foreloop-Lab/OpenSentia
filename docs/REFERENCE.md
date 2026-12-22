@@ -28,7 +28,7 @@ Observers derive sensory noise unless overridden. Review `seed_report()` and `pl
 | `port.read(since=None)` | Named `Observation` with `.cursor`. Acknowledges returned batches without advancing. Share the result across consumers. Empty is valid |
 | `Cursor.offset` | A retained batch position in one live queue. Reacquire after branching or restoring |
 | `Stream.values`, `eyes` | Read-only NumPy or device arrays. Grouped images use `[T,V,H,W,C]`. Mono omits V. Follow calibration for other signals |
-| `Stream.shape`, `timestamps`, `latest()` | Shape, exposure ends and the last sample from this read. `Sample.eye("left_eye")` keeps the device. See [sample fields](api/signals.md#sample) |
+| `Stream.shape`, `timestamps`, `latest()` | Shape, exposure ends and the last sample from this read. `Sample.eye("left_eye")` keeps the device. See [sample fields](../src/opensentia/docs/data.md#sample) |
 | `Stream.timing` | Start, end, processing completion, arrival. `read_tick` records application read. `release_tick` records queue release when available |
 | `port.act(**commands)` | Name actions, using scalars, ordered vectors or complete maps such as `port.act(left_eye={"yaw": 0.6, "pitch": 0})`. Submit one group per tick. Returns `None`. Check axes and bounds for `ACTION_LIMIT` or duplicate time for `TIMING_ERROR` |
 | `port.oldest_cursor()` | Resume at the earliest retained batch. Check source for `INVALID_CURSOR`. On `CURSOR_EXPIRED` record `witness.missing_batches` before accepting a gap |
@@ -51,7 +51,7 @@ with Scene.example().run(device="cpu") as env:
     print(rgb.latest().exposure_end, len(rgb.window("50ms")), bool(rows.until(9600, by="read")))
 ```
 
-Filtering only inspects this read and retains its cursor. `until` defaults to arrival. High-frequency signals may await a physics boundary for release. Use receipts and [Recording.until](api/recording.md#recordinguntil) for actual application access. There is no interpolation or filling.
+Filtering only inspects this read and retains its cursor. `until` defaults to arrival. High-frequency signals may await a physics boundary for release. Use receipts and [Recording.until](../src/opensentia/docs/recording.md#recordinguntil) for actual application access. There is no interpolation or filling.
 
 ## Preflight
 
