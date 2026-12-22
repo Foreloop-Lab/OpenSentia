@@ -4,6 +4,7 @@ import ctypes as ct
 import os
 import sys
 from functools import lru_cache
+from importlib import import_module
 from math import prod
 from threading import local
 from typing import NamedTuple
@@ -107,9 +108,11 @@ def cuda():
         "CUDA_INTEROP",
     )
     try:
-        import warp as wp
-
-        driver = ct.WinDLL("nvcuda.dll") if sys.platform == "win32" else ct.CDLL("libcuda.so.1")
+        wp = import_module("warp")
+        if sys.platform == "win32":
+            driver = ct.WinDLL("nvcuda.dll")
+        else:
+            driver = ct.CDLL("libcuda.so.1")
     except (ImportError, OSError) as e:
         raise SentiaError("GPU_UNAVAILABLE", "cuda", "Install the batch extra and driver.") from e
     wp.config.log_level = wp.LOG_WARNING
@@ -130,16 +133,16 @@ def cuda():
 
 def _import_memory(raw, driver, external):
     """Import a dedicated Vulkan allocation. Only successful FD imports transfer ownership."""
-    windows = sys.platform == "win32"
+    kind = 2 if sys.platform == "win32" else 1
     handle = raw.export()
     imported = False
     try:
         # On x86-64 the fd occupies the first four bytes of the zero-filled handle union.
-        desc = _External(2 if windows else 1, handle, None, raw.allocation, 1)
+        desc = _External(kind, handle, None, raw.allocation, 1)
         _ok(driver.cuImportExternalMemory(ct.byref(external), ct.byref(desc)))
         imported = True
     finally:
-        if windows:
+        if sys.platform == "win32":
             ct.windll.kernel32.CloseHandle(ct.c_void_p(handle))
         elif not imported:
             os.close(handle)

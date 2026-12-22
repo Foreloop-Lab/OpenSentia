@@ -10,6 +10,7 @@
 <p align="center">
   <a href="https://pypi.org/project/opensentia/"><img src="https://img.shields.io/pypi/v/opensentia?label=PyPI&amp;color=234F95" alt="OpenSentia on PyPI"></a>
   <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB" alt="Python 3.11+"></a>
+  <a href="https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/checks.yml"><img src="https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/checks.yml/badge.svg?branch=main&amp;event=push" alt="CI checks on main"></a>
   <a href="LICENSE"><img src="https://img.shields.io/pypi/l/opensentia?label=License&amp;color=25816A" alt="Apache-2.0 license"></a>
 </p>
 
