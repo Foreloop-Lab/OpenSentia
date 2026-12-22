@@ -1,0 +1,64 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "opensentia"
+authors = [{ name = "Mingyu Huang", email = "bernard3378@gmail.com" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.txt"]
+dynamic = ["version"]
+description = "Programmable worlds and causal sensory streams for bio-inspired cognition and machine learning research"
+readme = "docs/package/README.md"
+keywords = ["stereo", "simulation", "perception", "rigid-body", "sensors"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0,<3", "Pillow>=11,<14", "PyYAML>=6.0.2,<7"]
+
+[project.urls]
+Repository = "https://github.com/Foreloop-Lab/OpenSentia"
+
+[project.optional-dependencies]
+physics = ["mujoco>=3.17,<4"]
+batch = ["mujoco>=3.17,<3.18", "mujoco-warp>=3.17,<3.18", "warp-lang>=1.20,<1.21"]
+raytracing = ["mitsuba>=3.9,<4"]
+all = ["mujoco>=3.17,<3.18", "mujoco-warp>=3.17,<3.18", "warp-lang>=1.20,<1.21", "mitsuba>=3.9,<4"]
+dev = ["ruff>=0.12,<1", "maturin>=1.16,<2", "mypy>=1.15,<2", "markdown-it-py==4.4.0"]
+
+[project.scripts]
+opensentia = "opensentia.cli:main"
+
+[tool.maturin]
+python-source = "src"
+module-name = "opensentia._gpu"
+bindings = "pyo3"
+exclude = ["**/__pycache__/**", "**/*.pyc", "src/opensentia/_gpu.pyd"]
+
+[tool.ruff]
+line-length = 100
+
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "RUF022", "UP035"]
+
+
+[tool.mypy]
+files = [
+    "src/opensentia/core",
+    "src/opensentia/compilation.py",
+    "src/opensentia/devices.py",
+    "src/opensentia/recording.py",
+    "src/opensentia/batch.py",
+    "src/opensentia/connectors",
+    "src/opensentia/plugins/api.py",
+    "src/opensentia/sensing/arrays.py",
+    "src/opensentia/sensing/preview.py",
+    "src/opensentia/sensing/session.py",
+    "src/opensentia/geometry/scene.py",
+    "src/opensentia/plugins/runtime.py",
+    "src/opensentia/sensing/streams.py",
+    "src/opensentia/version.py",
+]
+check_untyped_defs = true
+follow_imports = "skip"
+warn_unused_ignores = true
+cache_dir = ".local/mypy"

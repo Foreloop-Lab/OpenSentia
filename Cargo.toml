@@ -1,0 +1,26 @@
+[package]
+name = "opensentia-gpu"
+version = "0.0.1-alpha.0"
+edition = "2021"
+authors = ["Mingyu Huang <bernard3378@gmail.com>"]
+license = "Apache-2.0"
+repository = "https://github.com/Foreloop-Lab/OpenSentia"
+publish = false
+
+[lib]
+name = "_gpu"
+path = "native/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+wgpu = { version = "27.0", default-features = false, features = ["std", "vulkan", "wgsl", "dx12", "metal"] }
+pyo3 = { version = "0.27", features = ["extension-module", "abi3-py311"] }
+ash = "0.38"
+pollster = "0.4"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 2
+strip = true

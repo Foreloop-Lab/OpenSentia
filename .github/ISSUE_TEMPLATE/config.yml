@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/Foreloop-Lab/OpenSentia/blob/main/SECURITY.md
+    about: Follow the security policy before sharing any sensitive details.

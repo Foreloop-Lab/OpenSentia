@@ -1,0 +1,36 @@
+name: Scientific discrepancy
+description: Report a possible error in physics, sensing, timing or reproducibility.
+labels: ["scientific correctness"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a shareable example. Remove secrets, private paths and participant data.
+        Report vulnerabilities [privately](https://github.com/Foreloop-Lab/OpenSentia/blob/main/SECURITY.md).
+  - type: textarea
+    id: reference
+    attributes:
+      label: Expected behavior and reference
+      description: Give the physical or timing rule, units and any tolerance.
+      placeholder: A sample exposed at tick 0 with an 80-tick delay should first arrive at tick 80.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: First observed difference
+      description: Identify the stream, view and time. Distinguish delivered samples from host diagnostics.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Include a minimal scene, build, device, seeds, clocks and actions where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Possible impact
+      description: Which results might change? Note any uncertainty.

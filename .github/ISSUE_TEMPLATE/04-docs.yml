@@ -1,0 +1,23 @@
+name: Documentation
+description: Report an unclear instruction, incorrect example or missing explanation.
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a shareable example. Remove secrets, private paths and participant data.
+        Report vulnerabilities [privately](https://github.com/Foreloop-Lab/OpenSentia/blob/main/SECURITY.md).
+  - type: input
+    id: location
+    attributes:
+      label: Page, file or topic
+      description: Link the page or name the guide, command or API.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needs clarification?
+      description: Include the confusing step, expected result or a suggested correction.
+    validations:
+      required: true

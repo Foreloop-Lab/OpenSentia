@@ -1,0 +1,15 @@
+schema: opensentia.scene/0.0.1alpha0
+world:
+  backend: mujoco
+  floor_z_m: null
+  gravity: [0, 0, 0]
+objects:
+  ball:
+    kind: sphere
+    position_m: [0, 1, 1.1]
+    velocity_m_s: [0.15, 0, 0]
+    rgb: [240, 60, 20]
+observer:
+  preset: stereo
+  resolution: [96, 64]
+render: flat3d

@@ -1,0 +1,17 @@
+schema: opensentia.scene/0.0.1alpha0
+world:
+  backend: reference
+objects:
+  ball: {kind: sphere, position_m: [-0.08, 1, 1.1], velocity_m_s: [0.7, 0, 0]}
+observer:
+  preset: stereo
+  resolution: [96, 64]
+  flow:
+    version: "0.0.1alpha0"
+    nodes:
+      - {plugin: example.gray, inputs: [rgb], name: gray}
+      - plugin: {id: example.adapt, config: {alpha: 0.2}}
+        inputs: [gray]
+        name: trace
+        processing_ticks: 40
+    exports: [gray, trace]

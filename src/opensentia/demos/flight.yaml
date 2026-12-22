@@ -1,0 +1,25 @@
+schema: opensentia.scene/0.0.1alpha0
+world:
+  backend: reference
+  floor_z_m: null
+  gravity: [0, 0, -4]
+  background_rgb: [34, 52, 68]
+objects:
+  ball:
+    kind: sphere
+    position_m: [-0.33, 1.16, 1.12]
+    velocity_m_s: [1.2, 0, 1.1]
+    parameters: {radius_m: 0.085}
+    rgb: [245, 157, 51]
+  bar:
+    kind: box
+    position_m: [0, 0.82, 1.1]
+    mobility: fixed
+    parameters: {width_m: 0.11, depth_m: 0.035, height_m: 0.58}
+    rgb: [84, 157, 147]
+observer:
+  preset: stereo
+  resolution: [256, 144]
+  vfov_deg: 44
+  delay: 5ms
+render: lit3d

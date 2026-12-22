@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a failure in installation, simulation or tooling.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a shareable example. Remove secrets, private paths and participant data.
+        Report vulnerabilities [privately](https://github.com/Foreloop-Lab/OpenSentia/blob/main/SECURITY.md).
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the smallest scene, code or command that triggers the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+      description: Where did the result first diverge? Include the exact error if there was one.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the build, OS, Python and relevant device or driver if known.
+      placeholder: 0.0.1a0, Windows 11, Python 3.12, CPU

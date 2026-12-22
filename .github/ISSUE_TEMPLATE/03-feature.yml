@@ -1,0 +1,21 @@
+name: Feature request
+description: Describe a research need and a small change that would meet it.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a shareable example. Remove secrets, private paths and participant data.
+        Report vulnerabilities [privately](https://github.com/Foreloop-Lab/OpenSentia/blob/main/SECURITY.md).
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+      description: Describe the experiment and where the current tools fall short.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would help?
+      description: An example or a way to check success is useful. A full design is optional.

@@ -1,0 +1,8 @@
+{
+  "api": "0.0.1alpha0",
+  "plugins": [
+    {"id": "example.gray", "version": "0.0.1alpha0", "entry": "perception:Gray"},
+    {"id": "example.adapt", "version": "0.0.1alpha0", "entry": "perception:Adapt"},
+    {"id": "example.spiral", "version": "0.0.1alpha0", "entry": "perception:Spiral"}
+  ]
+}
