@@ -7,7 +7,11 @@
 
 <p align="center"><strong>在可编程的世界中研究感知。</strong></p>
 
-<p align="center"><a href="CHANGELOG.md"><code>Alpha</code></a> <a href="docs/INSTALL.md"><code>Python 3.11+</code></a> <a href="LICENSE"><code>Apache-2.0</code></a></p>
+<p align="center">
+  <a href="https://pypi.org/project/opensentia/"><img src="https://img.shields.io/pypi/v/opensentia?label=PyPI&amp;color=234F95" alt="OpenSentia 的 PyPI 版本"></a>
+  <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB" alt="Python 3.11+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/pypi/l/opensentia?label=License&amp;color=25816A" alt="Apache-2.0 许可证"></a>
+</p>
 
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
@@ -26,42 +30,13 @@
 
 ## 快速开始
 
-<!-- install:start -->
-建议使用全新的 **64 位 CPython 3.12** 环境。快速实验与 Python 示例在 CPU 上即可运行，无需 GPU 或已训练的模型。
-
-如果已有[核验过的预编译 wheel](docs/CANDIDATE.md)，在文件所在目录运行对应平台的命令，无需安装 Rust。
-
-Windows x64
-
-```powershell
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a0-cp311-abi3-win_amd64.whl
-```
-
-Linux x86_64（glibc 2.28+）
+安装 OpenSentia，然后在新目录中运行双目示例并核验录制。
 
 ```bash
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a0-cp311-abi3-manylinux_2_28_x86_64.whl
-```
-
-**从源码安装**时，准备好 [Rust、Cargo 和平台链接器](docs/INSTALL.md) 后，在仓库根目录执行 `python -m pip install .`。
-
-<!-- install:end -->
-### 相同的画面，不同的未来
-
-运动历史不同，双眼拍到的画面能完全相同吗？在两次实验中，小球在 200 毫秒时经过同一位置，运动方向相反。请使用新的输出目录。
-
-```bash
+pip install opensentia
 opensentia demo same-now --out crossing
+opensentia verify crossing
 ```
-
-```text
-Verified stereo pair   crossing
-past     tick     0   changed bytes   left_eye 5813, right_eye 5815
-now      tick  9600   changed bytes   left_eye 0, right_eye 0
-future   tick 19200   changed bytes   left_eye 5813, right_eye 5815
-```
-
-在 **200 毫秒**（第 9,600 刻）曝光的画面中，左右眼各自逐字节相同。0 和 400 毫秒时，两眼均有差异。运行 `opensentia verify crossing` 可从录制中独立复算。这样就核实了输入条件。模型是否利用了过去的信息，还需要另做实验。
 
 ## Python API
 

@@ -7,7 +7,11 @@
 
 <p align="center"><strong>Programmable worlds for the science of perception.</strong></p>
 
-<p align="center"><a href="CHANGELOG.md"><code>Alpha</code></a> <a href="docs/INSTALL.md"><code>Python 3.11+</code></a> <a href="LICENSE"><code>Apache-2.0</code></a></p>
+<p align="center">
+  <a href="https://pypi.org/project/opensentia/"><img src="https://img.shields.io/pypi/v/opensentia?label=PyPI&amp;color=234F95" alt="OpenSentia on PyPI"></a>
+  <a href="docs/INSTALL.md"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB" alt="Python 3.11+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/pypi/l/opensentia?label=License&amp;color=25816A" alt="Apache-2.0 license"></a>
+</p>
 
 <p align="center">
   <a href="#quickstart">Quickstart</a> ·
@@ -26,42 +30,13 @@
 
 ## Quickstart
 
-<!-- install:start -->
-Use a fresh **64-bit CPython 3.12** environment. The demo and Python example run on CPU and require no trained model.
-
-With a [verified prebuilt wheel](docs/CANDIDATE.md), run the command for your platform in its directory. No Rust toolchain is needed.
-
-Windows x64
-
-```powershell
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a0-cp311-abi3-win_amd64.whl
-```
-
-Linux x86_64 (glibc 2.28+)
+Install OpenSentia, then run and verify the stereo demo in a new directory.
 
 ```bash
-python -m pip install --only-binary=:all: ./opensentia-0.0.1a0-cp311-abi3-manylinux_2_28_x86_64.whl
-```
-
-To build **from source**, install [Rust, Cargo and a platform linker](docs/INSTALL.md), then run `python -m pip install .` at the repository root.
-
-<!-- install:end -->
-### Same images, different futures
-
-Can two different motion histories produce identical stereo images? In two runs, a ball crosses the same point at 200 ms, moving in opposite directions. Use a fresh output directory.
-
-```bash
+pip install opensentia
 opensentia demo same-now --out crossing
+opensentia verify crossing
 ```
-
-```text
-Verified stereo pair   crossing
-past     tick     0   changed bytes   left_eye 5813, right_eye 5815
-now      tick  9600   changed bytes   left_eye 0, right_eye 0
-future   tick 19200   changed bytes   left_eye 5813, right_eye 5815
-```
-
-At **200 ms** (tick 9,600), each eye’s image matches its counterpart byte for byte. At 0 and 400 ms, both images differ. Run `opensentia verify crossing` to recompute the comparison from the recordings. This establishes the input conditions. Whether a model uses the past is a separate question.
 
 ## Python API
 

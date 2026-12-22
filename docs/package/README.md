@@ -4,22 +4,13 @@
 
 ## Quickstart
 
-### Same images, different futures
-
-Can two different motion histories produce identical stereo images? In two runs, a ball crosses the same point at 200 ms, moving in opposite directions. Use a fresh output directory.
+Install OpenSentia, then run and verify the stereo demo in a new directory.
 
 ```bash
+pip install opensentia
 opensentia demo same-now --out crossing
+opensentia verify crossing
 ```
-
-```text
-Verified stereo pair   crossing
-past     tick     0   changed bytes   left_eye 5813, right_eye 5815
-now      tick  9600   changed bytes   left_eye 0, right_eye 0
-future   tick 19200   changed bytes   left_eye 5813, right_eye 5815
-```
-
-At **200 ms** (tick 9,600), each eye’s image matches its counterpart byte for byte. At 0 and 400 ms, both images differ. Run `opensentia verify crossing` to recompute the comparison from the recordings. This establishes the input conditions. Whether a model uses the past is a separate question.
 
 ## Python API
 
