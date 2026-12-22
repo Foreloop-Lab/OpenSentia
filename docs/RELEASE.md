@@ -1,12 +1,12 @@
 # Release checklist
 
-The alpha remains `0.0.1alpha0` (Python `0.0.1a0`, Cargo `0.0.1-alpha.0`). These are preparation instructions. Publication requires a separate maintainer decision. The [change log](../CHANGELOG.md) tracks scientific impact and migration.
+A maintainer approves each release. The product, Python package and Cargo spellings for this release are `0.0.1alpha1`, `0.0.1a1` and `0.0.1-alpha.1`. Keep schema and plugin revisions independent. Record scientific impact and migration in the [change log](../CHANGELOG.md).
 
 ## Review the source
 
-1. For the first release export reviewed files into a fresh repository. Verify one root commit on main, no inherited refs or unreachable objects, the intended author and committer and no development records, unlicensed assets, private paths, secrets or local environments. Regenerate from the final reviewed files if they change. Record the **public** commit for builds.
-2. Review [scope and notices](PROJECT.md), source origins, actual native toolchain and system libraries. Run `cargo fetch --locked` in a dedicated build environment, then `python tools/notices.py --write` when dependencies change. Review the diff and upstream terms, include extra notices if needed and commit approved inputs before building.
-3. Run [source checks](CONTRIBUTING.md), check the two root README files, documentation links and runnable lessons, and check citation and exact version. Confirm which platforms actually ran. Protect default branch, tags and environments before enabling any service. Keep untrusted changes off research hardware.
+1. Update `Cargo.toml` and `CITATION.cff`. Record the release commit on `main`. Review source origins, [license scope](PROJECT.md), assets, credentials and private data before pushing.
+2. Run `cargo fetch --locked` in a dedicated build environment, then `python tools/notices.py --write` when dependencies change. Review upstream terms and commit the reviewed notices.
+3. Run the [source checks](../CONTRIBUTING.md). Review the README files, runnable lessons, citation and version. Keep untrusted changes off research hardware. Distinguish actual platform tests from cross-builds.
 
 ## Build and check
 
@@ -36,12 +36,22 @@ python -m twine check --strict dist/staging/*.whl
 python tools/audit_wheels.py dist/staging --out dist/staging/audit.json
 ```
 
-## External steps after approval
+## Publish the audited pair
 
-- Confirm access to [Foreloop-Lab/OpenSentia](https://github.com/Foreloop-Lab/OpenSentia). Before the first push, check that the destination is empty. Review the single initial commit and the workflows triggered by a push to `main`. Keep the repository private until publication is approved. Enable vulnerability reporting. Review action versions and pin reviewed revisions before enabling publication. The local `checks.yml` specifies hosted CPU, Windows and Linux wheel, documentation and audit jobs. Review the hosted results before release.
-- Attach the verified pair and checksums to a GitHub release only after approval. For PyPI, check name availability and configure a [pending publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) for `opensentia`, owner `Foreloop-Lab`, repository `OpenSentia`, `publish.yml` and protected `pypi` environment. Require approval and restrict to the release tag. No long-lived token is needed.
-- Keep `ENABLE_PYPI` unset until authorized. After approval, set this repository variable to `true`, manually dispatch the workflow at `v0.0.1a0` and enter the exact tag. Review the newly built `checked-pair` digests and audit before approving the isolated [OIDC job](https://docs.pypi.org/trusted-publishers/using-a-publisher/). Reuse those exact files across channels. Never replace a published build. Reset the flag.
-- Only after publication verify `python -m pip install --only-binary=:all: "opensentia==0.0.1a0"` in fresh environments and update installation links. Use a new version for later public changes.
+**One-time setup.** In the [project's publishing settings](https://pypi.org/manage/project/opensentia/settings/publishing/), add a [GitHub Trusted Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) for owner `Foreloop-Lab`, repository `OpenSentia`, workflow `publish.yml` and environment `pypi`. Restrict the GitHub environment to release tags. Keep the trusted workflow pinned to reviewed actions. No PyPI password or long-lived API token belongs in GitHub.
+
+**For each approved alpha**, wait for [Checks](https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/checks.yml) on the exact `main` push. Review the `build-inventory` and `checked-pair` artifacts. Confirm that the tag matches both wheel versions. Use a new tag for each version. For example, at the reviewed commit:
+
+```bash
+git tag v0.0.1a1
+git push origin refs/tags/v0.0.1a1
+gh variable set ENABLE_PYPI --body true
+gh workflow run publish.yml --ref v0.0.1a1 -f confirm=v0.0.1a1
+```
+
+Follow [the publish run](https://github.com/Foreloop-Lab/OpenSentia/actions/workflows/publish.yml). The workflow checks the tag and the latest `main` push run for that commit. It downloads only that run's audited wheels, verifies the filenames and hashes, and obtains a short-lived [PyPI publishing identity](https://docs.pypi.org/trusted-publishers/using-a-publisher/). If artifacts expired, rerun Checks for the same commit and review the new artifacts. Branch and tag pushes alone never publish.
+
+After the run, even on failure, close the publishing gate with `gh variable delete ENABLE_PYPI`. Check PyPI before retrying a failed upload. Never replace an existing file. Compare the public hashes with `SHA256SUMS` and install the exact version in fresh environments on both target platforms.
 
 ## Independent first use
 

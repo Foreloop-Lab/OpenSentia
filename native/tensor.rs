@@ -79,6 +79,6 @@ pub fn capsule(
             release(ptr);
             return Err(PyErr::fetch(py));
         }
-        Ok(Py::from_owned_ptr(py, result))
+        Ok(Bound::from_owned_ptr(py, result).unbind())
     }
 }

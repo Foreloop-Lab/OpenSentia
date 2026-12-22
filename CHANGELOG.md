@@ -1,6 +1,13 @@
 # Changelog
 
-## [Unreleased]
+## 0.0.1a1
+
+### Security
+
+- Upgraded the native extension from PyO3 0.27.2 to 0.29.3 to address [iterator bounds checking](https://rustsec.org/advisories/RUSTSEC-2026-0176.html) and [closure thread safety](https://rustsec.org/advisories/RUSTSEC-2026-0177.html). Review of the existing bindings found no calls to the affected APIs.
+- Kept the interpreter locking requirement, sensor behavior, file formats and plugin APIs unchanged. Upgrade the wheel to replace the compiled extension.
+
+## 0.0.1a0
 
 ### Added
 

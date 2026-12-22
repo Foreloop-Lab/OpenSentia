@@ -262,7 +262,8 @@ impl Context {
         Ok(())
     }
 }
-#[pymodule]
+// Keep the existing interpreter locking contract across the PyO3 upgrade.
+#[pymodule(gil_used = true)]
 fn _gpu(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(tensor::capsule, m)?)?;
     m.add_class::<Kernel>()?;

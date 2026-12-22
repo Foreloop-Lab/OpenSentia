@@ -6,7 +6,7 @@ The environment owns physics, actions, rendering, sampling and delivery. A trust
 
 ## Runtime identity
 
-The product version is `0.0.1alpha0`, Python and `opensentia.__version__` use `0.0.1a0`, and Cargo uses `0.0.1-alpha.0`. Install one exact [build](INSTALL.md) per environment. Rebuild the matching native module on `NATIVE_MISMATCH`.
+The product version is `0.0.1alpha1`. Python and `opensentia.__version__` use `0.0.1a1`. Cargo uses `0.0.1-alpha.1`. This update keeps the `0.0.1alpha0` format and plugin revisions. Install one exact [build](INSTALL.md) per environment. Rebuild the matching native module on `NATIVE_MISMATCH`.
 
 - `opensentia doctor --json` and `env.manifest()` expose `versions` with expected and actual native values, formats, adapters and extension APIs. Match full identifiers under `schemas`. Contracts may evolve independently.
 - JSON and YAML require a top-level `schema`. See [flight](../src/opensentia/demos/flight.yaml). `world.to_dict()` emits `opensentia.world/0.0.1alpha0`. Python constructors supply identifiers.

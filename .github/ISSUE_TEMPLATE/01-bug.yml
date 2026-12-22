@@ -26,4 +26,4 @@ body:
     attributes:
       label: Environment
       description: Include the build, OS, Python and relevant device or driver if known.
-      placeholder: 0.0.1a0, Windows 11, Python 3.12, CPU
+      placeholder: 0.0.1a1, Windows 11, Python 3.12, CPU

@@ -1,6 +1,6 @@
 # Verify a wheel
 
-`0.0.1alpha0` normalizes to `0.0.1a0` in Python. For each candidate keep the public source commit, exact filename and SHA-256 with your experiment. A version string alone cannot identify a private rebuild.
+`0.0.1alpha1` normalizes to `0.0.1a1` in Python. For each candidate keep the public source commit, exact filename and SHA-256 with your experiment. A version string alone cannot identify a private rebuild.
 
 Obtain `SHA256SUMS` from the trusted release record. In a directory containing that file and the selected wheel, compute the digest and compare it with the matching entry before installing. A checksum does not authenticate the publisher.
 
